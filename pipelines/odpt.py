@@ -107,12 +107,15 @@ def _resource(dataset: str, resource_id: str) -> dict | None:
     if description and LIMITED in html.unescape(description.group(1)):
         return None
     name = re.search(r'<h1 class="page-heading">(.*?)</h1>', body, re.S)
-    issued = parse_qs(urlparse(url.group(1)).query).get("date", [None])[0]
+    href = html.unescape(url.group(1))
+    issued = parse_qs(urlparse(href).query).get("date", [None])[0]
+    if issued and not re.fullmatch(r"\d{8}", issued):
+        issued = None
     return {
         "resource_id": resource_id,
         "resource_name": _text(name.group(1)) if name else None,
         # ファイル名に日本語のままのものがある
-        "url": quote(html.unescape(url.group(1)), safe=":/?=&%"),
+        "url": quote(href, safe=":/?=&%"),
         "issued_on": f"{issued[:4]}-{issued[4:6]}-{issued[6:8]}" if issued else None,
     }
 
@@ -130,6 +133,8 @@ def _current(resources: list[dict], today: str) -> list[dict]:
 def _feeds_of(dataset: str, license_id: str, today: str) -> list[dict]:
     body = _get(f"/dataset/{dataset}")
     organization = re.search(r'<li><a href="/organization/([^"/]+)">(.*?)</a></li>', body)
+    if not organization:
+        raise ValueError("organization not found")
     # 見出しは 1 つ目がデータセット、2 つ目が組織。パンくずの組織名は途中で切られているので、見出しが無いときだけ使う
     headings = re.findall(r'<h1 class="heading">(.*?)</h1>', body, re.S)
     title = headings[0] if headings else dataset
@@ -137,21 +142,32 @@ def _feeds_of(dataset: str, license_id: str, today: str) -> list[dict]:
     ids = list(dict.fromkeys(re.findall(r'<li class="resource-item" data-id="([0-9a-f-]+)"', body)))
     resources = [r for r in (_resource(dataset, i) for i in ids) if r]
     current = _current(resources, today)
+    # リソースが 2 つ以上あれば、ファイル名で分ける。ファイル名が重なるときはリソースの ID で分ける
+    stems = [Path(unquote(urlparse(r["url"]).path)).stem for r in current]
+    if len(set(stems)) < len(stems):
+        stems = [r["resource_id"] for r in current]
     name, url = LICENSES[license_id]
     return [
         {
             "organization_id": organization.group(1),
             "organization_name": _text(organization_name),
-            # 版の日付が無いリソースが 2 つ以上あれば、ファイル名で分ける
-            "feed_id": dataset if len(current) == 1 else f"{dataset}/{Path(unquote(urlparse(r['url']).path)).stem}",
+            "feed_id": dataset if len(current) == 1 else f"{dataset}/{stem}",
             "feed_name": _text(title),
             "license": name,
             "license_url": url,
             "page_url": f"{CATALOG}/dataset/{dataset}",
             **r,
         }
-        for r in current
+        for r, stem in zip(current, stems)
     ]
+
+
+def _try_feeds_of(dataset: str, license_id: str, today: str) -> list[dict] | None:
+    try:
+        return _feeds_of(dataset, license_id, today)
+    except Exception as error:  # 1 データセットの失敗で全体を止めない。数はあとで確かめる
+        logger.warning("%s: %s", dataset, error)
+        return None
 
 
 def feeds() -> list[dict]:
@@ -159,8 +175,12 @@ def feeds() -> list[dict]:
     today = date.today().isoformat()
     listed = [(name, license_id) for license_id in LICENSES for name in _datasets(license_id)]
     with ThreadPoolExecutor(WORKERS) as pool:
-        found = [f for fs in pool.map(lambda d: _feeds_of(*d, today), listed) for f in fs]
-    logger.info("odpt: %d datasets, %d feeds", len(listed), len(found))
+        results = list(pool.map(lambda d: _try_feeds_of(*d, today), listed))
+    failed = results.count(None)
+    found = [f for fs in results if fs for f in fs]
+    logger.info("odpt: %d datasets, %d feeds, %d datasets failed", len(listed), len(found), failed)
+    if failed > len(listed) // 20:
+        raise RuntimeError(f"{failed} of {len(listed)} datasets failed")
     return found
 
 
@@ -183,11 +203,12 @@ def _decode(data: bytes) -> str:
 
 
 def _members(archive: zipfile.ZipFile) -> dict[str, str]:
-    """GTFS のファイル名（拡張子なし）から zip の中の名前へ。フォルダの中に置かれていても拾う。"""
+    """GTFS のファイル名（拡張子なし）から zip の中の名前へ。フォルダの中に置かれていても拾う。同じ名前が複数あれば浅い方を使う。"""
+    names = sorted(archive.namelist(), key=lambda name: name.count("/"), reverse=True)
     return {
         Path(name).stem: name
-        for name in archive.namelist()
-        if name.endswith(".txt") and Path(name).stem in COLUMNS
+        for name in names
+        if name.endswith(".txt") and Path(name).stem in COLUMNS and not name.startswith("__MACOSX/")
     }
 
 
