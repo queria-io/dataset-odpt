@@ -1,0 +1,54 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 運行日（曜日）
+description: |-
+  運行区分ごとの、運行する曜日と期間です。1 行が 1 フィードの 1 運行区分です。
+
+  - calendar_dates の例外（祝日の運休など）と合わせて運行日を決めます
+primary_key:
+- organization_id
+- feed_id
+- service_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: service_id
+  title: 運行区分 ID
+- name: monday
+  title: 月曜日
+  description: この曜日に運行するなら true
+- name: tuesday
+  title: 火曜日
+  description: この曜日に運行するなら true
+- name: wednesday
+  title: 水曜日
+  description: この曜日に運行するなら true
+- name: thursday
+  title: 木曜日
+  description: この曜日に運行するなら true
+- name: friday
+  title: 金曜日
+  description: この曜日に運行するなら true
+- name: saturday
+  title: 土曜日
+  description: この曜日に運行するなら true
+- name: sunday
+  title: 日曜日
+  description: この曜日に運行するなら true
+- name: start_date
+  title: 開始日
+- name: end_date
+  title: 終了日
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した zip の SHA-256。feeds の sha256 に当たります

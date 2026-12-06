@@ -1,0 +1,47 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 運賃
+description: |-
+  運賃の額です。1 行が 1 フィードの 1 運賃です。
+
+  - どの区間に掛かるかは fare_rules で決まります
+primary_key:
+- organization_id
+- feed_id
+- fare_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: fare_id
+  title: 運賃 ID
+- name: agency_id
+  title: 事業者 ID
+- name: price
+  title: 金額
+- name: currency_type
+  title: 通貨
+  description: JPY など
+  dimension: categorical
+- name: payment_method
+  title: 支払いの時点
+  description: 0 乗車後、1 乗車前
+  dimension: categorical
+- name: transfers
+  title: 乗り継ぎ回数
+  description: NULL は無制限
+- name: transfer_duration
+  title: 乗り継ぎの有効時間
+  description: 秒
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した zip の SHA-256。feeds の sha256 に当たります

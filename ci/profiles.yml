@@ -1,0 +1,11 @@
+# PR のビルド確認用。公開ストレージには書かず、手元の DuckDB ファイルに作る
+odpt:
+  target: default
+  outputs:
+    default:
+      type: duckdb
+      path: target/odpt.duckdb
+      schema: main
+      threads: 1
+      extensions:
+        - spatial

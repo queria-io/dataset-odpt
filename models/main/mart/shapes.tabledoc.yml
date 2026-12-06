@@ -1,0 +1,39 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 経路の形
+description: |-
+  便が走る経路の形を点の並びで表したものです。1 行が 1 経路の 1 点です。
+
+  - shape_pt_sequence の順に点をつなぐと線になります
+primary_key:
+- organization_id
+- feed_id
+- shape_id
+- shape_pt_sequence
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: shape_id
+  title: 経路の形の ID
+- name: shape_pt_sequence
+  title: 点の順番
+- name: shape_pt_lat
+  title: 緯度
+- name: shape_pt_lon
+  title: 経度
+- name: shape_dist_traveled
+  title: 起点からの距離
+  description: 単位はフィードごと
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した zip の SHA-256。feeds の sha256 に当たります

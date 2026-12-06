@@ -1,0 +1,67 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 便
+description: |-
+  便です。1 行が 1 フィードの 1 便で、路線・運行区分・行き先を持ちます。
+
+  - 運行する日は service_id で calendar と calendar_dates を引いて決めます
+primary_key:
+- organization_id
+- feed_id
+- trip_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: route_id
+  title: 路線 ID
+- name: service_id
+  title: 運行区分 ID
+  description: calendar・calendar_dates と結合します
+- name: trip_id
+  title: 便 ID
+  description: フィードの中の ID
+- name: trip_headsign
+  title: 行き先
+- name: trip_short_name
+  title: 便名
+- name: direction_id
+  title: 方向
+  description: 0 か 1。上りと下りの区別
+  dimension: categorical
+- name: block_id
+  title: ブロック ID
+  description: 同じ車両で続けて走る便に同じ値
+- name: shape_id
+  title: 経路の形の ID
+  description: shapes と結合します
+- name: wheelchair_accessible
+  title: 車いす
+  description: 0 不明、1 可、2 不可
+  dimension: categorical
+- name: bikes_allowed
+  title: 自転車
+  description: 0 不明、1 可、2 不可
+  dimension: categorical
+- name: jp_trip_desc
+  title: 便の説明
+  description: GTFS-JP の便の補足
+- name: jp_trip_desc_symbol
+  title: 便の記号
+  description: 時刻表に付ける記号
+- name: jp_office_id
+  title: 営業所 ID
+- name: jp_pattern_id
+  title: 停車パターン ID
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した zip の SHA-256。feeds の sha256 に当たります

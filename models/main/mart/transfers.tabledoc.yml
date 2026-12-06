@@ -1,0 +1,39 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 乗り継ぎ
+description: 地点の間の乗り継ぎの決まりです。1 行が 1 フィードの 1 組の地点です。
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: from_stop_id
+  title: 乗り継ぐ前の地点 ID
+- name: to_stop_id
+  title: 乗り継いだ後の地点 ID
+- name: from_route_id
+  title: 乗り継ぐ前の路線 ID
+- name: to_route_id
+  title: 乗り継いだ後の路線 ID
+- name: from_trip_id
+  title: 乗り継ぐ前の便 ID
+- name: to_trip_id
+  title: 乗り継いだ後の便 ID
+- name: transfer_type
+  title: 種類
+  description: 0 推奨、1 接続を保証、2 最小の乗り継ぎ時間あり、3 不可
+  dimension: categorical
+- name: min_transfer_time
+  title: 最小の乗り継ぎ時間
+  description: 秒
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した zip の SHA-256。feeds の sha256 に当たります

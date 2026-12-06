@@ -1,0 +1,32 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 運賃の区間
+description: 運賃が掛かる路線・区間です。1 行が 1 運賃の 1 区間です。
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: fare_id
+  title: 運賃 ID
+- name: route_id
+  title: 路線 ID
+- name: origin_id
+  title: 乗車の運賃エリア
+  description: stops の zone_id
+- name: destination_id
+  title: 降車の運賃エリア
+  description: stops の zone_id
+- name: contains_id
+  title: 通過する運賃エリア
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した zip の SHA-256。feeds の sha256 に当たります

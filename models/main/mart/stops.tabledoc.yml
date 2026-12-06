@@ -1,0 +1,64 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 停留所・駅
+description: |-
+  停留所・駅と、その中の標柱・のりばです。1 行が 1 フィードの 1 地点です。
+
+  - location_type が 1 の行は停留所（親）、0 の行は標柱・のりばです。標柱の parent_station が親の stop_id です
+  - 同じ停留所が複数のフィードにあるときは、フィードごとに別の行です
+primary_key:
+- organization_id
+- feed_id
+- stop_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: stop_id
+  title: 停留所・標柱 ID
+  description: フィードの中の ID
+- name: stop_code
+  title: 停留所・標柱番号
+- name: stop_name
+  title: 名前
+- name: stop_desc
+  title: 説明
+- name: stop_lat
+  title: 緯度
+- name: stop_lon
+  title: 経度
+- name: zone_id
+  title: 運賃エリア ID
+  description: fare_rules の origin_id・destination_id に当たる
+- name: stop_url
+  title: URL
+- name: location_type
+  title: 種類
+  description: 0 標柱・のりば、1 停留所・駅（親）
+  dimension: categorical
+- name: parent_station
+  title: 親の停留所 ID
+  description: 標柱が属する停留所の stop_id
+- name: stop_timezone
+  title: タイムゾーン
+- name: wheelchair_boarding
+  title: 車いすでの乗車
+  description: 0 不明、1 可、2 不可
+  dimension: categorical
+- name: platform_code
+  title: のりば番号
+- name: geometry
+  title: 位置
+  description: 地点の POINT。緯度・経度が範囲外なら NULL
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した zip の SHA-256。feeds の sha256 に当たります
