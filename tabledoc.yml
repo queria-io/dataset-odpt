@@ -1,0 +1,40 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: odpt
+title: 公共交通オープンデータセンターの時刻表
+description: |-
+  公共交通オープンデータセンター（ODPT）が配る GTFS-JP のうち、CC BY 4.0 と CC0 1.0 で提供される時刻表です。都営地下鉄・都バス・地方の路線バスやコミュニティバスの停留所・路線・便・通過時刻・運行日・運賃を、フィードをまたいで 1 つのテーブルずつにまとめています。
+
+  出典：公共交通オープンデータセンターで提供される各事業者・自治体の GTFS-JP（提供者はフィードごとに feeds にあります）。Queria が加工したものです。
+topics:
+  - GTFS
+  - GTFS-JP
+  - 時刻表
+  - 公共交通
+  - バス
+  - コミュニティバス
+  - 鉄道
+  - 地下鉄
+  - 停留所
+  - 路線
+  - 運賃
+  - 交通
+  - GIS
+language: ja
+licenses:
+  - CC-BY-4.0
+  - CC0-1.0
+sources:
+  - id: odpt
+    title: 公共交通オープンデータセンター データカタログサイト
+    url: https://ckan.odpt.org/
+contributors:
+  - id: odpt_publishers
+    title: 公共交通オープンデータセンターでデータを提供する各事業者・自治体（feeds の organization_name）
+    url: https://www.odpt.org/
+    roles: [rightsHolder]
+spatial_coverage: [JP]
+update_frequency: daily
+schemas:
+  - name: main
+    title: 公共交通オープンデータセンターの時刻表
+synonyms: [ODPT, GTFS, GTFS-JP, 時刻表, 都営地下鉄, 都バス, 公共交通]

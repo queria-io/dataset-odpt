@@ -1,0 +1,36 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 運行日の例外
+description: |-
+  運行区分ごとの、特定の日の運行・運休です。1 行が 1 運行区分の 1 日です。
+
+  - calendar を持たず、運行日をすべてここに書くフィードもあります
+primary_key:
+- organization_id
+- feed_id
+- service_id
+- date
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: service_id
+  title: 運行区分 ID
+- name: date
+  title: 日付
+- name: exception_type
+  title: 種類
+  description: 1 運行を追加、2 運休
+  dimension: categorical
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した zip の SHA-256。feeds の sha256 に当たります

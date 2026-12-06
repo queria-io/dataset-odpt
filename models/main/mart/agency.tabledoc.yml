@@ -1,0 +1,41 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 事業者
+description: フィードに載っている交通事業者です。1 行が 1 フィードの 1 事業者です。
+primary_key:
+- organization_id
+- feed_id
+- agency_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: agency_id
+  title: 事業者 ID
+  description: フィードの中の ID。法人番号が入っていることが多い
+- name: agency_name
+  title: 事業者名
+- name: agency_url
+  title: 事業者の URL
+- name: agency_timezone
+  title: タイムゾーン
+- name: agency_lang
+  title: 言語
+- name: agency_phone
+  title: 電話番号
+- name: agency_fare_url
+  title: 運賃の案内の URL
+- name: agency_email
+  title: メールアドレス
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した zip の SHA-256。feeds の sha256 に当たります

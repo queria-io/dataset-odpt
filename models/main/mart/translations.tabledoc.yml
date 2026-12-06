@@ -1,0 +1,45 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 名前の読みと他言語
+description: |-
+  停留所名や路線名の読み仮名と、英語などの表記です。1 行が 1 項目の 1 言語です。
+
+  - 読み仮名は language が ja-Hrkt の行です
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: table_name
+  title: テーブル
+  description: stops・routes など
+  dimension: categorical
+- name: field_name
+  title: 列
+  description: stop_name など
+  dimension: categorical
+- name: language
+  title: 言語
+  description: ja-Hrkt（読み仮名）・en など
+  dimension: categorical
+- name: translation
+  title: 訳
+- name: record_id
+  title: 行の ID
+  description: table_name の行の ID
+- name: record_sub_id
+  title: 行の副 ID
+- name: field_value
+  title: 元の値
+  description: record_id の代わりに値で指すとき
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した zip の SHA-256。feeds の sha256 に当たります

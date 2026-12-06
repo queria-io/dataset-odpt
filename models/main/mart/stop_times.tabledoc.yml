@@ -1,0 +1,66 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 通過時刻
+description: |-
+  便ごとの停留所の到着・出発の時刻です。1 行が 1 便の 1 停車です。
+
+  - 時刻は運行日の 0 時からで、日付をまたぐ便は 24 時を超えます（25:10:00 など）
+  - 途中の停車は時刻が空のことがあります（GTFS で省ける）。前後の停車から補ってください
+primary_key:
+- organization_id
+- feed_id
+- trip_id
+- stop_sequence
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: trip_id
+  title: 便 ID
+- name: stop_sequence
+  title: 停車の順番
+  description: 便の中で増えていく番号。連番とは限らない
+- name: stop_id
+  title: 標柱 ID
+  description: stops と結合します
+- name: arrival_time
+  title: 到着時刻
+  description: H:MM:SS
+- name: departure_time
+  title: 出発時刻
+  description: H:MM:SS
+- name: arrival_seconds
+  title: 到着時刻（秒）
+  description: 運行日の 0 時からの秒
+- name: departure_seconds
+  title: 出発時刻（秒）
+  description: 運行日の 0 時からの秒
+- name: stop_headsign
+  title: この停車での行き先
+- name: pickup_type
+  title: 乗車
+  description: 0 可、1 不可、2 電話予約、3 運転手に申し出
+  dimension: categorical
+- name: drop_off_type
+  title: 降車
+  description: 0 可、1 不可、2 電話予約、3 運転手に申し出
+  dimension: categorical
+- name: shape_dist_traveled
+  title: 経路上の距離
+  description: shapes と同じ単位
+- name: timepoint
+  title: 時刻の精度
+  description: 1 正確、0 おおよそ
+  dimension: categorical
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した zip の SHA-256。feeds の sha256 に当たります

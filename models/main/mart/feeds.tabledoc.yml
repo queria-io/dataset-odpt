@@ -1,0 +1,67 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: フィードの一覧
+description: |-
+  取り込んだ GTFS-JP のフィードの一覧です。1 行が 1 フィードで、利用条件・版・取得したファイルを持ちます。
+
+  - 利用条件はフィードごとに違います（license）。CC BY のフィードを使うときは organization_name をクレジットに書いてください
+  - 版が並ぶデータセットからは、今日までに公開が始まった最新の版だけを取り込んでいます。運行の終わった時刻表は入っていません
+primary_key:
+- organization_id
+- feed_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: organization_name
+  title: 組織名
+- name: feed_id
+  title: フィード ID
+  description: ODPT のデータカタログのデータセット名。版の日付の無いファイルが複数あるときは / の後にファイル名
+- name: feed_name
+  title: フィード名
+- name: license
+  title: ライセンス
+  description: CC BY 4.0 か CC0 1.0
+  dimension: categorical
+- name: license_url
+  title: ライセンスの URL
+- name: resource_id
+  title: リソース ID
+  description: データカタログのリソースの ID。版ごとに変わります
+- name: resource_name
+  title: リソース名
+- name: issued_on
+  title: 版の日付
+  description: ファイルの URL の date。日付の付かないファイルは NULL
+- name: publisher_name
+  title: 作成者
+  description: feed_info.txt の feed_publisher_name
+- name: feed_version
+  title: フィードのバージョン
+  description: feed_info.txt の feed_version
+- name: feed_start_date
+  title: データの開始日
+  description: feed_info.txt の feed_start_date
+- name: feed_end_date
+  title: データの終了日
+  description: feed_info.txt の feed_end_date
+- name: page_url
+  title: 掲載ページの URL
+  description: フィードの ODPT のデータカタログのページ
+- name: url
+  title: URL
+  description: 取得した zip の URL
+- name: sha256
+  title: SHA-256
+  description: zip の SHA-256。ほかのテーブルの source_sha256 に当たります
+- name: bytes
+  title: バイト数
+- name: media_type
+  title: メディアタイプ
+- name: retrieved_at
+  title: 取得日時
+  description: 取得した日時（UTC）
