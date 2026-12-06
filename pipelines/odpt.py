@@ -129,16 +129,18 @@ def _current(resources: list[dict], today: str) -> list[dict]:
 
 def _feeds_of(dataset: str, license_id: str, today: str) -> list[dict]:
     body = _get(f"/dataset/{dataset}")
-    organization = re.search(r'<li><a href="/organization/([^"/]+)">', body).group(1)
-    # 見出しは 1 つ目がデータセット、2 つ目が組織（パンくずの組織名は途中で切られている）
-    title, organization_name = re.findall(r'<h1 class="heading">(.*?)</h1>', body, re.S)[:2]
+    organization = re.search(r'<li><a href="/organization/([^"/]+)">(.*?)</a></li>', body)
+    # 見出しは 1 つ目がデータセット、2 つ目が組織。パンくずの組織名は途中で切られているので、見出しが無いときだけ使う
+    headings = re.findall(r'<h1 class="heading">(.*?)</h1>', body, re.S)
+    title = headings[0] if headings else dataset
+    organization_name = headings[1] if len(headings) > 1 else organization.group(2)
     ids = list(dict.fromkeys(re.findall(r'<li class="resource-item" data-id="([0-9a-f-]+)"', body)))
     resources = [r for r in (_resource(dataset, i) for i in ids) if r]
     current = _current(resources, today)
     name, url = LICENSES[license_id]
     return [
         {
-            "organization_id": organization,
+            "organization_id": organization.group(1),
             "organization_name": _text(organization_name),
             # 版の日付が無いリソースが 2 つ以上あれば、ファイル名で分ける
             "feed_id": dataset if len(current) == 1 else f"{dataset}/{Path(unquote(urlparse(r['url']).path)).stem}",
@@ -217,8 +219,11 @@ def _service_end(archive: zipfile.ZipFile) -> str | None:
 
 
 def _in_service(feed: dict, today: str) -> bool:
-    with zipfile.ZipFile(feed["path"]) as archive:
-        end = _service_end(archive)
+    try:
+        with zipfile.ZipFile(feed["path"]) as archive:
+            end = _service_end(archive)
+    except Exception:  # 読めないフィードは、次の読み込みで理由を出して除く
+        return True
     if end is not None and end < today.replace("-", ""):
         # 版を更新せずに残っている、運行の終わった時刻表（廃止された路線など）
         logger.info("%s: ended on %s", feed["feed_id"], end)
@@ -248,17 +253,28 @@ def build(data: Path) -> None:
         for name, columns in COLUMNS.items()
     }
     writers = {name: pq.ParquetWriter(out / f"{name}.parquet", schema) for name, schema in schemas.items()}
+    read = []
     try:
         for feed in fetched:
-            with zipfile.ZipFile(feed["path"]) as archive:
-                for name, member in _members(archive).items():
-                    values = _rows(archive, member, COLUMNS[name])
-                    count = len(values[COLUMNS[name][0]])
-                    keys = {k: [feed[k]] * count for k in KEYS}
-                    writers[name].write_table(pa.table({**keys, **values}, schema=schemas[name]))
+            # フィードのファイルを全部読めてから書く。途中で読めなくなったフィードは丸ごと除く
+            try:
+                with zipfile.ZipFile(feed["path"]) as archive:
+                    tables = {name: _rows(archive, member, COLUMNS[name]) for name, member in _members(archive).items()}
+            except Exception as error:
+                logger.warning("%s/%s: %s", feed["organization_id"], feed["feed_id"], error)
+                continue
+            for name, values in tables.items():
+                count = len(values[COLUMNS[name][0]])
+                keys = {k: [feed[k]] * count for k in KEYS}
+                writers[name].write_table(pa.table({**keys, **values}, schema=schemas[name]))
+            read.append(feed)
     finally:
         for writer in writers.values():
             writer.close()
+    unread = len(fetched) - len(read)
+    if failed + unread > len(listed) // 20:
+        raise RuntimeError(f"{failed + unread} of {len(listed)} feeds failed")
+    fetched = read
 
     rows = [{k: feed[k] for k in FEED_KEYS + SOURCE_KEYS} for feed in fetched]
     feed_schema = pa.schema([(k, pa.int64() if k == "bytes" else pa.string()) for k in FEED_KEYS + SOURCE_KEYS])
