@@ -34,7 +34,7 @@ columns:
   description: データカタログのリソースの ID。版ごとに変わります
 - name: resource_name
   title: リソース名
-- name: issued_on
+- name: issued_date
   title: 版の日付
   description: ファイルの URL の date。日付の付かないファイルは NULL
 - name: publisher_name
@@ -49,10 +49,10 @@ columns:
 - name: feed_end_date
   title: データの終了日
   description: feed_info.txt の feed_end_date
-- name: page_url
+- name: source_url
   title: 掲載ページの URL
   description: フィードの ODPT のデータカタログのページ
-- name: url
+- name: file_url
   title: URL
   description: 取得した zip の URL
 - name: sha256
