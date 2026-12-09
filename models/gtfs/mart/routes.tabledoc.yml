@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 路線
-description: 路線（系統）です。1 行が 1 フィードの 1 路線です。
+title:
+  ja: 路線
+  en: Routes
+description:
+  ja: |-
+    路線（系統）です。1 行が 1 フィードの 1 路線です。
+  en: |-
+    Routes (lines or services). Each row is one route in one feed.
 primary_key:
 - organization_id
 - feed_id

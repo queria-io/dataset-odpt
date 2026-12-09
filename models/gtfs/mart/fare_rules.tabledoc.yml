@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 運賃の区間
-description: 運賃が掛かる路線・区間です。1 行が 1 運賃の 1 区間です。
+title:
+  ja: 運賃の区間
+  en: Fare sections
+description:
+  ja: |-
+    運賃が適用される路線・区間です。1 行が 1 運賃の 1 区間です。
+  en: |-
+    The routes and sections to which a fare applies. Each row is one section of one fare.
 sources:
 - odpt
 spatial_coverage:

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 停留所・駅
-description: |-
-  停留所・駅と、その中の標柱・のりばです。1 行が 1 フィードの 1 地点です。
+title:
+  ja: 停留所・駅
+  en: Stops and stations
+description:
+  ja: |-
+    停留所・駅と、その中の標柱・のりばです。1 行が 1 フィードの 1 地点です。
 
-  - location_type が 1 の行は停留所（親）、0 の行は標柱・のりばです。標柱の parent_station が親の stop_id です
-  - 同じ停留所が複数のフィードにあるときは、フィードごとに別の行です
+    - location_type が 1 の行は停留所（親）、0 の行は標柱・のりばです。標柱の parent_station が親の stop_id です
+    - 同じ停留所が複数のフィードにあるときは、フィードごとに別の行です
+  en: |-
+    Stops and stations, and the poles and platforms within them. Each row is one location in one feed.
+
+    - A row with location_type 1 is a stop (parent), and a row with 0 is a pole or platform. The parent_station of a pole is the stop_id of its parent.
+    - When the same stop appears in several feeds, each feed has its own row.
 primary_key:
 - organization_id
 - feed_id

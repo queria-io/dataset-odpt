@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 乗り継ぎ
-description: 地点の間の乗り継ぎの決まりです。1 行が 1 フィードの 1 組の地点です。
+title:
+  ja: 乗り継ぎ
+  en: Transfers
+description:
+  ja: |-
+    地点の間の乗り継ぎの決まりです。1 行が 1 フィードの 1 組の地点です。
+  en: |-
+    Transfer rules between locations. Each row is one pair of locations in one feed.
 sources:
 - odpt
 spatial_coverage:

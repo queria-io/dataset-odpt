@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 運行日の例外
-description: |-
-  運行区分ごとの、特定の日の運行・運休です。1 行が 1 運行区分の 1 日です。
+title:
+  ja: 運行日の例外
+  en: Service day exceptions
+description:
+  ja: |-
+    運行区分ごとの、特定の日の運行・運休です。1 行が 1 運行区分の 1 日です。
 
-  - calendar を持たず、運行日をすべてここに書くフィードもあります
+    - calendar を持たず、運行日をすべてここに書くフィードもあります
+  en: |-
+    Operation or cancellation on specific dates for each service pattern. Each row is one date of one service pattern.
+
+    - Some feeds have no calendar and list all service days here.
 primary_key:
 - organization_id
 - feed_id

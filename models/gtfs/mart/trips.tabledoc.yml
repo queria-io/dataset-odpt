@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 便
-description: |-
-  便です。1 行が 1 フィードの 1 便で、路線・運行区分・行き先を持ちます。
+title:
+  ja: 便
+  en: Trips
+description:
+  ja: |-
+    便です。1 行が 1 フィードの 1 便で、路線・運行区分・行き先の列があります。
 
-  - 運行する日は service_id で calendar と calendar_dates を引いて決めます
+    - 運行する日は service_id で calendar と calendar_dates を参照して決めます
+  en: |-
+    Trips. Each row is one trip in one feed, with its route, service pattern, and destination.
+
+    - To determine the days a trip operates, look up service_id in calendar and calendar_dates.
 primary_key:
 - organization_id
 - feed_id
