@@ -1,6 +1,12 @@
 name: "odpt"
 version: "1.0.0"
 
+# Published names drop the layer, schema and dataset from mart table names.
+# The tables other than feeds copy the GTFS files, so they keep GTFS names.
+vars:
+  public_names: true
+  standard_tables: ["gtfs.*"]
+
 profile: "odpt"
 
 model-paths: ["models"]
@@ -16,7 +22,7 @@ models:
     +database: odpt
     +materialized: table
     # raw は取得したまま、stg は型付け。どちらも mart の SQL に展開し、テーブルは作らない
-    main:
+    gtfs:
       raw:
         +materialized: ephemeral
       stg:

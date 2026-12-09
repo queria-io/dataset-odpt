@@ -35,6 +35,6 @@ contributors:
 spatial_coverage: [JP]
 update_frequency: daily
 schemas:
-  - name: main
+  - name: gtfs
     title: 公共交通オープンデータセンターの時刻表
 synonyms: [ODPT, GTFS, GTFS-JP, 時刻表, 都営地下鉄, 都バス, 公共交通]

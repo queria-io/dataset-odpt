@@ -16,19 +16,19 @@
 
 | テーブル | 内容（GTFS のファイル） |
 | --- | --- |
-| `main.feeds` | フィードの一覧。利用条件・版・取得したファイル（feed_info.txt を含む） |
-| `main.agency` | 事業者（agency.txt） |
-| `main.stops` | 停留所・駅と標柱・のりば（stops.txt） |
-| `main.routes` | 路線（routes.txt） |
-| `main.trips` | 便（trips.txt） |
-| `main.stop_times` | 便ごとの通過時刻（stop_times.txt） |
-| `main.calendar` | 運行する曜日と期間（calendar.txt） |
-| `main.calendar_dates` | 運行日の例外（calendar_dates.txt） |
-| `main.transfers` | 乗り継ぎ（transfers.txt） |
-| `main.shapes` | 経路の形（shapes.txt） |
-| `main.fare_attributes` | 運賃（fare_attributes.txt） |
-| `main.fare_rules` | 運賃の区間（fare_rules.txt） |
-| `main.translations` | 名前の読み仮名と他言語（translations.txt） |
+| `gtfs.feeds` | フィードの一覧。利用条件・版・取得したファイル（feed_info.txt を含む） |
+| `gtfs.agency` | 事業者（agency.txt） |
+| `gtfs.stops` | 停留所・駅と標柱・のりば（stops.txt） |
+| `gtfs.routes` | 路線（routes.txt） |
+| `gtfs.trips` | 便（trips.txt） |
+| `gtfs.stop_times` | 便ごとの通過時刻（stop_times.txt） |
+| `gtfs.calendar` | 運行する曜日と期間（calendar.txt） |
+| `gtfs.calendar_dates` | 運行日の例外（calendar_dates.txt） |
+| `gtfs.transfers` | 乗り継ぎ（transfers.txt） |
+| `gtfs.shapes` | 経路の形（shapes.txt） |
+| `gtfs.fare_attributes` | 運賃（fare_attributes.txt） |
+| `gtfs.fare_rules` | 運賃の区間（fare_rules.txt） |
+| `gtfs.translations` | 名前の読み仮名と他言語（translations.txt） |
 
 ## 使い方
 
@@ -38,9 +38,9 @@
 SELECT r.route_long_name AS line,
        count(DISTINCT st.stop_id) AS stations,
        count(DISTINCT t.trip_id) AS trips
-FROM odpt.main.routes AS r
-JOIN odpt.main.trips AS t USING (organization_id, feed_id, route_id)
-JOIN odpt.main.stop_times AS st USING (organization_id, feed_id, trip_id)
+FROM odpt.gtfs.routes AS r
+JOIN odpt.gtfs.trips AS t USING (organization_id, feed_id, route_id)
+JOIN odpt.gtfs.stop_times AS st USING (organization_id, feed_id, trip_id)
 WHERE r.feed_id = 'train-toei'
 GROUP BY ALL
 ORDER BY stations DESC;
