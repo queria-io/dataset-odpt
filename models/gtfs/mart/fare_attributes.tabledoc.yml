@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 運賃
-description: |-
-  運賃の額です。1 行が 1 フィードの 1 運賃です。
+title:
+  ja: 運賃
+  en: Fares
+description:
+  ja: |-
+    運賃の額です。1 行が 1 フィードの 1 運賃です。
 
-  - どの区間に掛かるかは fare_rules で決まります
+    - どの区間に適用されるかは fare_rules で決まります
+  en: |-
+    Fare amounts. Each row is one fare in one feed.
+
+    - fare_rules determines which sections a fare applies to.
 primary_key:
 - organization_id
 - feed_id

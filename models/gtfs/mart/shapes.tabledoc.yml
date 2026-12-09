@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 経路の形
-description: |-
-  便が走る経路の形を点の並びで表したものです。1 行が 1 経路の 1 点です。
+title:
+  ja: 経路の形
+  en: Route shapes
+description:
+  ja: |-
+    便が走る経路の形を点の並びで表したものです。1 行が 1 経路の 1 点です。
 
-  - shape_pt_sequence の順に点をつなぐと線になります
+    - shape_pt_sequence の順に点を結ぶと線になります
+  en: |-
+    The shape of the path a trip follows, as a sequence of points. Each row is one point of one shape.
+
+    - Connecting the points in the order of shape_pt_sequence draws a line.
 primary_key:
 - organization_id
 - feed_id

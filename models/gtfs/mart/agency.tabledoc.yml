@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 事業者
-description: フィードに載っている交通事業者です。1 行が 1 フィードの 1 事業者です。
+title:
+  ja: 事業者
+  en: Agencies
+description:
+  ja: |-
+    フィードに載っている交通事業者です。1 行が 1 フィードの 1 事業者です。
+  en: |-
+    The transit agencies listed in the feeds. Each row is one agency in one feed.
 primary_key:
 - organization_id
 - feed_id

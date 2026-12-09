@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 名前の読みと他言語
-description: |-
-  停留所名や路線名の読み仮名と、英語などの表記です。1 行が 1 項目の 1 言語です。
+title:
+  ja: 名前の読みと他言語
+  en: Name readings and other languages
+description:
+  ja: |-
+    停留所名や路線名の読み仮名と、英語などの表記です。1 行が 1 項目の 1 言語です。
 
-  - 読み仮名は language が ja-Hrkt の行です
+    - 読み仮名は language が ja-Hrkt の行です
+  en: |-
+    Readings (kana) and English and other-language names of stops and routes. Each row is one item in one language.
+
+    - Readings are the rows whose language is ja-Hrkt.
 sources:
 - odpt
 spatial_coverage:
