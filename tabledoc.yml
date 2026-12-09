@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: odpt
-title: 公共交通オープンデータセンターの時刻表
-description: |-
-  公共交通オープンデータセンター（ODPT）が配る GTFS-JP のうち、CC BY 4.0 と CC0 1.0 で提供される時刻表です。都営地下鉄・都バス・地方の路線バスやコミュニティバスの停留所・路線・便・通過時刻・運行日・運賃を、フィードをまたいで 1 つのテーブルずつにまとめています。
+title:
+  ja: 公共交通オープンデータセンターの時刻表
+  en: Public Transportation Open Data Center Timetables
+description:
+  ja: |-
+    公共交通オープンデータセンター（ODPT）が配る GTFS-JP のうち、CC BY 4.0 と CC0 1.0 で提供される時刻表です。都営地下鉄・都バス・地方の路線バスやコミュニティバスの停留所・路線・便・通過時刻・運行日・運賃を、フィードをまたいで 1 つのテーブルずつにまとめています。
 
-  出典：公共交通オープンデータセンターで提供される各事業者・自治体の GTFS-JP（提供者はフィードごとに feeds にあります）。Queria が加工したものです。
+    出典：公共交通オープンデータセンターで提供される各事業者・自治体の GTFS-JP（提供者はフィードごとに feeds にあります）。Queria が加工したものです。
+  en: |-
+    Timetables from the GTFS-JP data distributed by the Public Transportation Open Data Center (ODPT) that are provided under CC BY 4.0 and CC0 1.0. It combines stops, routes, trips, passing times, service days and fares of the Toei Subway, Toei Bus, and local route buses and community buses into one table of each kind, across feeds.
+
+    Source: GTFS-JP of each operator and local government provided by the Public Transportation Open Data Center (the provider of each feed is in feeds). Processed by Queria.
 topics:
   - GTFS
   - GTFS-JP
