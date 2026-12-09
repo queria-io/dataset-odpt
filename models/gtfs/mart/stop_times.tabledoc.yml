@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 通過時刻
-description: |-
-  便ごとの停留所の到着・出発の時刻です。1 行が 1 便の 1 停車です。
+title:
+  ja: 通過時刻
+  en: Stop times
+description:
+  ja: |-
+    便ごとの停留所の到着・出発の時刻です。1 行が 1 便の 1 停車です。
 
-  - 時刻は運行日の 0 時からで、日付をまたぐ便は 24 時を超えます（25:10:00 など）
-  - 途中の停車は時刻が空のことがあります（GTFS で省ける）。前後の停車から補ってください
+    - 時刻は運行日の 0 時からで、日付をまたぐ便は 24 時を超えます（25:10:00 など）
+    - 途中の停車は時刻が空のことがあります（GTFS で省ける）。前後の停車から補ってください
+  en: |-
+    Arrival and departure times at stops for each trip. Each row is one stop of one trip.
+
+    - Times are counted from 0:00 of the service day, so trips that cross midnight exceed 24:00 (for example, 25:10:00).
+    - Times may be empty for intermediate stops (GTFS allows omitting them). Interpolate from the stops before and after.
 primary_key:
 - organization_id
 - feed_id

@@ -1,0 +1,58 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 路線
+  en: Routes
+description:
+  ja: |-
+    路線（系統）です。1 行が 1 フィードの 1 路線です。
+  en: |-
+    Routes (lines or services). Each row is one route in one feed.
+primary_key:
+- organization_id
+- feed_id
+- route_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: route_id
+  title: 路線 ID
+  description: フィードの中の ID
+- name: agency_id
+  title: 事業者 ID
+- name: route_short_name
+  title: 路線の略称
+- name: route_long_name
+  title: 路線名
+- name: route_desc
+  title: 説明
+- name: route_type
+  title: 種類
+  description: 3 バス、0 路面電車、2 鉄道、4 船など（GTFS の route_type）
+  dimension: categorical
+- name: route_url
+  title: URL
+- name: route_color
+  title: 線の色
+  description: 16 進の RGB
+- name: route_text_color
+  title: 文字の色
+  description: 16 進の RGB
+- name: route_sort_order
+  title: 並び順
+- name: jp_parent_route_id
+  title: 親の路線 ID
+  description: GTFS-JP の路線の親子
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した zip の SHA-256。feeds の sha256 に当たります

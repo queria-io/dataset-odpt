@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 運行日（曜日）
-description: |-
-  運行区分ごとの、運行する曜日と期間です。1 行が 1 フィードの 1 運行区分です。
+title:
+  ja: 運行日（曜日）
+  en: Service days (weekly)
+description:
+  ja: |-
+    運行区分ごとの、運行する曜日と期間です。1 行が 1 フィードの 1 運行区分です。
 
-  - calendar_dates の例外（祝日の運休など）と合わせて運行日を決めます
+    - calendar_dates の例外（祝日の運休など）と合わせて運行日を決めます
+  en: |-
+    The days of the week and the period in which each service pattern operates. Each row is one service pattern in one feed.
+
+    - Combine it with the exceptions in calendar_dates (such as no service on holidays) to determine the service days.
 primary_key:
 - organization_id
 - feed_id

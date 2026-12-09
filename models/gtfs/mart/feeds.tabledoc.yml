@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: フィードの一覧
-description: |-
-  取り込んだ GTFS-JP のフィードの一覧です。1 行が 1 フィードで、利用条件・版・取得したファイルを持ちます。
+title:
+  ja: フィードの一覧
+  en: Feeds
+description:
+  ja: |-
+    取り込んだ GTFS-JP のフィードの一覧です。1 行が 1 フィードで、利用条件・バージョン・取得したファイルの列があります。
 
-  - 利用条件はフィードごとに違います（license）。CC BY のフィードを使うときは organization_name をクレジットに書いてください
-  - 版が並ぶデータセットからは、今日までに公開が始まった最新の版だけを取り込んでいます。運行の終わった時刻表は入っていません
+    - 利用条件はフィードごとに違います（license）。CC BY のフィードを使うときは organization_name をクレジットに書いてください
+    - 複数のバージョンがあるデータセットからは、今日までに公開が始まった最新のバージョンだけを取り込んでいます。運行の終わった時刻表は入っていません
+  en: |-
+    The list of imported GTFS-JP feeds. Each row is one feed, with its terms of use, version, and retrieved files.
+
+    - Terms of use differ by feed (license). When using a CC BY feed, credit organization_name.
+    - For datasets that have multiple versions, only the latest version whose publication has started by today is imported. Timetables that are no longer in service are not included.
 primary_key:
 - organization_id
 - feed_id
@@ -20,7 +28,7 @@ columns:
   title: 組織名
 - name: feed_id
   title: フィード ID
-  description: ODPT のデータカタログのデータセット名。版の日付の無いファイルが複数あるときは / の後にファイル名
+  description: ODPT のデータカタログのデータセット名。バージョンの日付の無いファイルが複数あるときは / の後にファイル名
 - name: feed_name
   title: フィード名
 - name: license
@@ -31,11 +39,11 @@ columns:
   title: ライセンスの URL
 - name: resource_id
   title: リソース ID
-  description: データカタログのリソースの ID。版ごとに変わります
+  description: データカタログのリソースの ID。バージョンごとに変わります
 - name: resource_name
   title: リソース名
-- name: issued_on
-  title: 版の日付
+- name: issued_date
+  title: バージョンの日付
   description: ファイルの URL の date。日付の付かないファイルは NULL
 - name: publisher_name
   title: 作成者
@@ -49,10 +57,10 @@ columns:
 - name: feed_end_date
   title: データの終了日
   description: feed_info.txt の feed_end_date
-- name: page_url
+- name: source_url
   title: 掲載ページの URL
   description: フィードの ODPT のデータカタログのページ
-- name: url
+- name: file_url
   title: URL
   description: 取得した zip の URL
 - name: sha256

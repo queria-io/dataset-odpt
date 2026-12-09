@@ -1,13 +1,21 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 運賃
-description: |-
-  運賃の額です。1 行が 1 フィードの 1 運賃です。
+title:
+  ja: 運行日の例外
+  en: Service day exceptions
+description:
+  ja: |-
+    運行区分ごとの、特定の日の運行・運休です。1 行が 1 運行区分の 1 日です。
 
-  - どの区間に掛かるかは fare_rules で決まります
+    - calendar を持たず、運行日をすべてここに書くフィードもあります
+  en: |-
+    Operation or cancellation on specific dates for each service pattern. Each row is one date of one service pattern.
+
+    - Some feeds have no calendar and list all service days here.
 primary_key:
 - organization_id
 - feed_id
-- fare_id
+- service_id
+- date
 sources:
 - odpt
 spatial_coverage:
@@ -19,26 +27,14 @@ columns:
 - name: feed_id
   title: フィード ID
   description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
-- name: fare_id
-  title: 運賃 ID
-- name: agency_id
-  title: 事業者 ID
-- name: price
-  title: 金額
-- name: currency_type
-  title: 通貨
-  description: JPY など
+- name: service_id
+  title: 運行区分 ID
+- name: date
+  title: 日付
+- name: exception_type
+  title: 種類
+  description: 1 運行を追加、2 運休
   dimension: categorical
-- name: payment_method
-  title: 支払いの時点
-  description: 0 乗車後、1 乗車前
-  dimension: categorical
-- name: transfers
-  title: 乗り継ぎ回数
-  description: NULL は無制限
-- name: transfer_duration
-  title: 乗り継ぎの有効時間
-  description: 秒
 - name: source_url
   title: 出典の URL
   description: フィードの ODPT のデータカタログのページ

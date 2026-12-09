@@ -1,14 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 運行日の例外
-description: |-
-  運行区分ごとの、特定の日の運行・運休です。1 行が 1 運行区分の 1 日です。
-
-  - calendar を持たず、運行日をすべてここに書くフィードもあります
-primary_key:
-- organization_id
-- feed_id
-- service_id
-- date
+title:
+  ja: 運賃の区間
+  en: Fare sections
+description:
+  ja: |-
+    運賃が適用される路線・区間です。1 行が 1 運賃の 1 区間です。
+  en: |-
+    The routes and sections to which a fare applies. Each row is one section of one fare.
 sources:
 - odpt
 spatial_coverage:
@@ -20,14 +18,18 @@ columns:
 - name: feed_id
   title: フィード ID
   description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
-- name: service_id
-  title: 運行区分 ID
-- name: date
-  title: 日付
-- name: exception_type
-  title: 種類
-  description: 1 運行を追加、2 運休
-  dimension: categorical
+- name: fare_id
+  title: 運賃 ID
+- name: route_id
+  title: 路線 ID
+- name: origin_id
+  title: 乗車の運賃エリア
+  description: stops の zone_id
+- name: destination_id
+  title: 降車の運賃エリア
+  description: stops の zone_id
+- name: contains_id
+  title: 通過する運賃エリア
 - name: source_url
   title: 出典の URL
   description: フィードの ODPT のデータカタログのページ

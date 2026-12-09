@@ -1,10 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 路線
-description: 路線（系統）です。1 行が 1 フィードの 1 路線です。
+title:
+  ja: 運賃
+  en: Fares
+description:
+  ja: |-
+    運賃の額です。1 行が 1 フィードの 1 運賃です。
+
+    - どの区間に適用されるかは fare_rules で決まります
+  en: |-
+    Fare amounts. Each row is one fare in one feed.
+
+    - fare_rules determines which sections a fare applies to.
 primary_key:
 - organization_id
 - feed_id
-- route_id
+- fare_id
 sources:
 - odpt
 spatial_coverage:
@@ -16,34 +26,26 @@ columns:
 - name: feed_id
   title: フィード ID
   description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
-- name: route_id
-  title: 路線 ID
-  description: フィードの中の ID
+- name: fare_id
+  title: 運賃 ID
 - name: agency_id
   title: 事業者 ID
-- name: route_short_name
-  title: 路線の略称
-- name: route_long_name
-  title: 路線名
-- name: route_desc
-  title: 説明
-- name: route_type
-  title: 種類
-  description: 3 バス、0 路面電車、2 鉄道、4 船など（GTFS の route_type）
+- name: price
+  title: 金額
+- name: currency_type
+  title: 通貨
+  description: JPY など
   dimension: categorical
-- name: route_url
-  title: URL
-- name: route_color
-  title: 線の色
-  description: 16 進の RGB
-- name: route_text_color
-  title: 文字の色
-  description: 16 進の RGB
-- name: route_sort_order
-  title: 並び順
-- name: jp_parent_route_id
-  title: 親の路線 ID
-  description: GTFS-JP の路線の親子
+- name: payment_method
+  title: 支払いの時点
+  description: 0 乗車後、1 乗車前
+  dimension: categorical
+- name: transfers
+  title: 乗り継ぎ回数
+  description: NULL は無制限
+- name: transfer_duration
+  title: 乗り継ぎの有効時間
+  description: 秒
 - name: source_url
   title: 出典の URL
   description: フィードの ODPT のデータカタログのページ
