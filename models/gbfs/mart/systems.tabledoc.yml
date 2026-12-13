@@ -1,0 +1,67 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: シェアサイクルのシステム
+  en: Bike-sharing systems
+description:
+  ja: |-
+    ODPT が配る GBFS のシェアサイクルのシステムの一覧です。1 行が 1 システムで、運営者・利用条件・取得した日時があります。
+
+    - ライセンスは CC BY 4.0 です。使うときは credit をクレジットに書いてください
+    - ハローサイクリングは CC BY 4.0・ODC BY 1.0・ODbL 1.0 から選べるデータで、ここでは CC BY 4.0 で使っています
+    - ドコモ・バイクシェアは、全国（docomo-cycle）と東京エリア（docomo-cycle-tokyo）の 2 つで配られています。東京エリアのポートは、ほとんど全国にも入っています。重ねて数えないでください
+  en: |-
+    The list of GBFS bike-sharing systems distributed by ODPT. Each row is one system, with its operator, terms of use, and retrieval time.
+
+    - The license is CC BY 4.0. When using it, credit the value in credit.
+    - HELLO CYCLING offers a choice of CC BY 4.0, ODC BY 1.0 or ODbL 1.0; it is used here under CC BY 4.0.
+    - DOCOMO BIKESHARE is distributed as two systems: nationwide (docomo-cycle) and the Tokyo area (docomo-cycle-tokyo). Most Tokyo-area stations are also in the nationwide one, so do not count them twice.
+primary_key:
+- system_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: system_id
+  title: システム ID
+  description: ODPT の gbfs.json の URL にあるシステムの名前（docomo-cycle・docomo-cycle-tokyo・hellocycling）
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: organization_name
+  title: 組織名
+- name: name
+  title: システム名
+- name: short_name
+  title: システムの短い名前
+- name: operator
+  title: 運営者
+- name: url
+  title: システムの URL
+- name: language
+  title: 言語
+- name: timezone
+  title: タイムゾーン
+- name: license
+  title: ライセンス
+  description: CC BY 4.0
+  dimension: categorical
+- name: license_url
+  title: ライセンスの URL
+  description: 事業者が system_information に書いた URL
+- name: credit
+  title: クレジットに書く提供者名
+  description: ODPT のデータカタログの「コンテンツ等の提供者名」
+- name: terms_url
+  title: 利用規約の URL
+- name: gbfs_version
+  title: GBFS のバージョン
+- name: source_url
+  title: 掲載ページの URL
+  description: ODPT のデータカタログのページ
+- name: file_url
+  title: URL
+  description: gbfs.json の URL
+- name: retrieved_at
+  title: 取得日時
+  description: 取得した日時（UTC）

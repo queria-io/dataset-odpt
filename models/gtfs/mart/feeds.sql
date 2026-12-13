@@ -5,6 +5,7 @@ select
     f.organization_name,
     f.feed_id,
     f.feed_name,
+    f.format,
     f.license,
     f.license_url,
     f.resource_id,
