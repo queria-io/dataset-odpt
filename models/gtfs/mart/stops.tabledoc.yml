@@ -35,6 +35,9 @@ columns:
   title: 停留所・標柱番号
 - name: stop_name
   title: 名前
+- name: tts_stop_name
+  title: 読み上げの名前
+  description: 音声で読み上げるときの名前（GTFS-Flex のフィードにある）
 - name: stop_desc
   title: 説明
 - name: stop_lat

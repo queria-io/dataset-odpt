@@ -1,0 +1,64 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: シェアサイクルのポート
+  en: Bike-sharing stations
+description:
+  ja: |-
+    シェアサイクルのポートです。1 行が 1 システムの 1 ポートで、取得した時点の状態です（なくなったポートは次の取得で消えます）。
+
+    - 空き台数の履歴は station_status にあります。system_id と station_id で結合します
+    - capacity は置ける台数です。ハローサイクリングは vehicle_capacity を、ドコモ・バイクシェアは capacity を使っています
+  en: |-
+    Bike-sharing stations. Each row is one station of one system, as of the time it was retrieved (stations that no longer exist disappear at the next retrieval).
+
+    - The history of available bikes is in station_status. Join on system_id and station_id.
+    - capacity is the number of bikes the station holds. It comes from vehicle_capacity for HELLO CYCLING and from capacity for DOCOMO BIKESHARE.
+primary_key:
+- system_id
+- station_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: system_id
+  title: システム ID
+  description: systems と結合します
+- name: station_id
+  title: ポート ID
+  description: システムの中の ID
+- name: name
+  title: 名前
+- name: short_name
+  title: 短い名前
+- name: lat
+  title: 緯度
+- name: lon
+  title: 経度
+- name: address
+  title: 住所
+- name: region_id
+  title: 地域 ID
+  description: ドコモ・バイクシェアのエリアの ID
+- name: capacity
+  title: 収容台数
+- name: is_charging_station
+  title: 充電できるか
+- name: parking_type
+  title: 駐輪の種類
+  description: ハローサイクリングだけ。street_parking など
+  dimension: categorical
+- name: contact_phone
+  title: 問い合わせの電話番号
+- name: rental_uri_web
+  title: 借りる Web ページの URL
+- name: rental_uri_ios
+  title: 借りる iOS アプリの URI
+- name: rental_uri_android
+  title: 借りる Android アプリの URI
+- name: geometry
+  title: 位置
+  description: ポートの POINT。緯度・経度が範囲外なら NULL
+- name: source_url
+  title: 出典の URL
+  description: システムの ODPT のデータカタログのページ

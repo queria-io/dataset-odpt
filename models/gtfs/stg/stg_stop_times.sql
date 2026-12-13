@@ -9,8 +9,13 @@ select
     coalesce(try_cast(drop_off_type as integer), 0) as drop_off_type,
     try_cast(shape_dist_traveled as double) as shape_dist_traveled,
     try_cast(timepoint as integer) as timepoint,
-    location_group_id, start_pickup_drop_off_window, end_pickup_drop_off_window,
+    location_group_id, location_id,
+    start_pickup_drop_off_window, end_pickup_drop_off_window,
     {{ gtfs_seconds('start_pickup_drop_off_window') }} as start_pickup_drop_off_window_seconds,
     {{ gtfs_seconds('end_pickup_drop_off_window') }} as end_pickup_drop_off_window_seconds,
-    pickup_booking_rule_id, drop_off_booking_rule_id
+    pickup_booking_rule_id, drop_off_booking_rule_id,
+    try_cast(mean_duration_factor as double) as mean_duration_factor,
+    try_cast(mean_duration_offset as double) as mean_duration_offset,
+    try_cast(safe_duration_factor as double) as safe_duration_factor,
+    try_cast(safe_duration_offset as double) as safe_duration_offset
 from {{ ref('raw_stop_times') }}

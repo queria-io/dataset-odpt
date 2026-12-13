@@ -1,9 +1,11 @@
-"""公共交通オープンデータセンター（ODPT）の GTFS を、ファイルごとの Parquet にする。
+"""公共交通オープンデータセンター（ODPT）の GTFS と、デマンド交通の需要情報を、ファイルごとの Parquet にする。
 
 - 一覧: ckan.odpt.org のデータセットの検索（形式 GTFS/GTFS-JP、ライセンス CC BY 4.0・CC0 1.0）。
   CKAN の API は公開されていないので、検索結果とデータセット・リソースのページの HTML を読む
 - 各データセットのうち、いま有効なリソース（登録なしで取れる api-public.odpt.org の zip）を取得する
 - 公開期間が明記された Pathways と Flex は、CC BY 4.0 を確認したリソースを指定して取得する
+- 大会期間限定の Flex のデータセットに並ぶ、実際の利用実績（需要情報）の ZIP は demand に取り込む
+- 期間の限定がない GTFS-Flex（形式 GTFS-Flex、CC BY 4.0）のデータセットは、通常のフィードと同じように取る
 - 公共交通オープンデータ基本ライセンスとチャレンジ限定ライセンスのデータは、再配布できないので取り込まない
 
 毎回まるごと取り直して表を作り直す。値はすべて文字列のまま書き、型は dbt で付ける。
@@ -11,6 +13,7 @@
 書き出すもの（data/ の下）:
 - feeds.parquet: フィードの一覧と取得したファイルの記録（1 行が 1 フィード）
 - gtfs/<ファイル名>.parquet: GTFS の各ファイルの行。先頭に organization_id・feed_id
+- demand/files.parquet・demand/rides.parquet: 需要情報のファイルの記録と、1 回の乗車ごとの行
 """
 
 import csv
@@ -41,6 +44,8 @@ LICENSES = {
 }
 # 限定公開のリソースは、個別に確認したものだけを取り込む
 LIMITED = "コンテスト期間限定"
+# 需要情報を公開していない Flex のデータセット（今は無い）
+NO_DEMAND: set[str] = set()
 # https://challenge2026.odpt.org/ja/outline.html
 CONTEST_AVAILABLE_THROUGH = "2027-03-12"
 TOEI_PATHWAYS_RESOURCE = "b1019650-4cf5-4f2f-b2c6-87156825e365"
@@ -81,8 +86,10 @@ COLUMNS = {
               "jp_trip_desc", "jp_trip_desc_symbol", "jp_office_id", "jp_pattern_id"],
     "stop_times": ["trip_id", "arrival_time", "departure_time", "stop_id", "stop_sequence",
                    "stop_headsign", "pickup_type", "drop_off_type", "shape_dist_traveled",
-                   "timepoint", "location_group_id", "start_pickup_drop_off_window",
-                   "end_pickup_drop_off_window", "pickup_booking_rule_id", "drop_off_booking_rule_id"],
+                   "timepoint", "location_group_id", "location_id", "start_pickup_drop_off_window",
+                   "end_pickup_drop_off_window", "pickup_booking_rule_id", "drop_off_booking_rule_id",
+                   "mean_duration_factor", "mean_duration_offset", "safe_duration_factor",
+                   "safe_duration_offset"],
     "calendar": ["service_id", "monday", "tuesday", "wednesday", "thursday", "friday",
                  "saturday", "sunday", "start_date", "end_date"],
     "calendar_dates": ["service_id", "date", "exception_type"],
@@ -109,9 +116,13 @@ COLUMNS = {
                       "message", "pickup_message", "drop_off_message", "phone_number", "info_url",
                       "booking_url"],
 }
+DEMAND_COLUMNS = ["route_id", "pickup_stop_id", "drop_off_stop_id", "pickup_date", "pickup_time",
+                  "drop_off_time"]
+DEMAND = "demand"
+DEMAND_NAME = "需要情報"
 KEYS = ["organization_id", "feed_id"]
 FEED_KEYS = [
-    "organization_id", "organization_name", "feed_id", "feed_name", "license", "license_url",
+    "organization_id", "organization_name", "feed_id", "feed_name", "format", "license", "license_url",
     "page_url", "resource_id", "resource_name", "issued_on", "resource_url",
     "credit_name", "source_available_through", "catalog_schema",
 ]
@@ -126,10 +137,10 @@ def _text(fragment: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
 
 
-def _datasets(license_id: str) -> list[str]:
+def _datasets(license_id: str, res_format: str = "GTFS/GTFS-JP") -> list[str]:
     names = []
     for page in range(1, 100):
-        body = _get(f"/dataset/?res_format=GTFS%2FGTFS-JP&license_id={license_id}&page={page}")
+        body = _get(f"/dataset/?res_format={quote(res_format, safe='')}&license_id={license_id}&page={page}")
         found = re.findall(r'class="dataset-heading">\s*<a href="/dataset/([^"]+)"', body)
         if not found:
             return names
@@ -206,7 +217,7 @@ def _dataset_metadata(dataset: str) -> tuple[dict, list[str]]:
     }, ids
 
 
-def _feeds_of(dataset: str, license_id: str, today: str) -> list[dict]:
+def _feeds_of(dataset: str, license_id: str, today: str, kind: str = "GTFS-JP") -> list[dict]:
     metadata, ids = _dataset_metadata(dataset)
     extension_id = TOEI_PATHWAYS_RESOURCE if dataset == "train-toei" else FLEX_RESOURCES.get(dataset)
     resources = [r for r in (_resource(dataset, i) for i in ids if i != extension_id) if r]
@@ -220,6 +231,7 @@ def _feeds_of(dataset: str, license_id: str, today: str) -> list[dict]:
         {
             **metadata,
             "feed_id": dataset if len(current) == 1 else f"{dataset}/{stem}",
+            "format": kind,
             "license": name,
             "license_url": url,
             "source_available_through": None,
@@ -230,9 +242,9 @@ def _feeds_of(dataset: str, license_id: str, today: str) -> list[dict]:
     ]
 
 
-def _try_feeds_of(dataset: str, license_id: str, today: str) -> list[dict] | None:
+def _try_feeds_of(dataset: str, license_id: str, today: str, kind: str = "GTFS-JP") -> list[dict] | None:
     try:
-        return _feeds_of(dataset, license_id, today)
+        return _feeds_of(dataset, license_id, today, kind)
     except Exception as error:  # 1 データセットの失敗で全体を止めない。数はあとで確かめる
         logger.warning("%s: %s", dataset, error)
         return None
@@ -251,6 +263,7 @@ def _extension_feed(dataset: str, resource_id: str, expected_format: str) -> dic
         **metadata,
         **resource,
         "feed_id": f"{dataset}/{'pathways' if is_pathways else 'flex'}",
+        "format": "GTFS-JP" if is_pathways else "GTFS-Flex",
         "license": license_name,
         "license_url": license_url,
         "source_available_through": CONTEST_AVAILABLE_THROUGH,
@@ -269,16 +282,54 @@ def _extension_feeds(today: str, pool: ThreadPoolExecutor) -> list[dict]:
     return list(pool.map(lambda source: _extension_feed(*source), sources))
 
 
+def _demand_feed(dataset: str, resource_id: str) -> dict:
+    """大会期間限定の Flex と同じデータセットに並ぶ需要情報の ZIP。形式 ZIP・CC BY 4.0・名前を確かめる。"""
+    metadata, ids = _dataset_metadata(dataset)
+    demand = [i for i in ids if i != resource_id]
+    resources = [_resource(dataset, i, expected_format="ZIP") for i in demand]
+    resources = [r for r in resources if r and DEMAND_NAME in (r["resource_name"] or "")]
+    if len(resources) != 1:
+        raise ValueError(f"{dataset}: expected one demand information ZIP, found {len(resources)}")
+    license_name, license_url = LICENSES["CC-BY-4.0"]
+    return {
+        **metadata,
+        **resources[0],
+        "feed_id": f"{dataset}/flex",
+        "format": DEMAND,
+        "license": license_name,
+        "license_url": license_url,
+        "source_available_through": CONTEST_AVAILABLE_THROUGH,
+        "catalog_schema": "gtfs",
+        "expected_format": "ZIP",
+    }
+
+
+def _demand_feeds(today: str, pool: ThreadPoolExecutor) -> list[dict]:
+    """需要情報のファイル。Flex の時刻表と同じ配布期限で外す。需要情報を公開していないデータセットは飛ばす。"""
+    if today > CONTEST_AVAILABLE_THROUGH:
+        return []
+    return list(pool.map(lambda source: _demand_feed(*source), [
+        (dataset, resource) for dataset, resource in FLEX_RESOURCES.items() if dataset not in NO_DEMAND
+    ]))
+
+
 def _today() -> str:
     return datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat()
 
 
 def feeds(today: str) -> list[dict]:
     """取り込むフィードの一覧。"""
-    listed = [(name, license_id) for license_id in LICENSES for name in _datasets(license_id)]
+    listed = [(name, license_id, "GTFS-JP") for license_id in LICENSES for name in _datasets(license_id)]
+    # 大会期間の限定がない GTFS-Flex は、通常のフィードと同じように取る（限定のものは下の extensions）
+    listed += [
+        (name, license_id, "GTFS-Flex")
+        for license_id in LICENSES
+        for name in _datasets(license_id, "GTFS-Flex")
+        if name not in FLEX_RESOURCES
+    ]
     with ThreadPoolExecutor(WORKERS) as pool:
-        results = list(pool.map(lambda d: _try_feeds_of(*d, today), listed))
-        extensions = _extension_feeds(today, pool)
+        results = list(pool.map(lambda d: _try_feeds_of(d[0], d[1], today, d[2]), listed))
+        extensions = _extension_feeds(today, pool) + _demand_feeds(today, pool)
     failed = results.count(None)
     found = [f for fs in results if fs for f in fs]
     logger.info("odpt: %d datasets, %d feeds, %d datasets failed", len(listed), len(found), failed)
@@ -288,7 +339,7 @@ def feeds(today: str) -> list[dict]:
 
 
 def _download(feed: dict, folder: Path) -> dict | None:
-    path = folder / f"{feed['feed_id'].replace('/', '__')}.zip"
+    path = folder / f"{feed['format']}__{feed['feed_id'].replace('/', '__')}.zip"
     try:
         source = fetch_file(feed["url"], path, user_agent=USER_AGENT)
         zipfile.ZipFile(path).close()
@@ -370,8 +421,9 @@ def build(data: Path) -> None:
     if failed > ordinary_count // 20:
         raise RuntimeError(f"{failed} of {len(listed)} feeds failed")
 
-    fetched = [feed for feed in fetched if _in_service(feed, today)]
-    logger.info("odpt: %d feeds in service", len(fetched))
+    demand = [feed for feed in fetched if feed["format"] == DEMAND]
+    fetched = [feed for feed in fetched if feed["format"] != DEMAND and _in_service(feed, today)]
+    logger.info("odpt: %d feeds in service, %d demand files", len(fetched), len(demand))
 
     out = data / "gtfs"
     out.mkdir(parents=True, exist_ok=True)
@@ -410,6 +462,26 @@ def build(data: Path) -> None:
         raise RuntimeError(f"{failed + unread} of {len(listed)} feeds failed")
     fetched = read
 
-    rows = [{k: feed[k] for k in FEED_KEYS + SOURCE_KEYS} for feed in fetched]
     feed_schema = pa.schema([(k, pa.int64() if k == "bytes" else pa.string()) for k in FEED_KEYS + SOURCE_KEYS])
+    rows = [{k: feed[k] for k in FEED_KEYS + SOURCE_KEYS} for feed in fetched]
     pq.write_table(pa.Table.from_pylist(rows, schema=feed_schema), data / "feeds.parquet")
+    _write_demand(demand, data / "demand", feed_schema)
+
+
+def _write_demand(demand: list[dict], out: Path, feed_schema: pa.Schema) -> None:
+    """需要情報（1 回の乗車ごとの行）。ZIP の中の txt は 1 つ。読めないファイルがあればビルドを止める。"""
+    out.mkdir(parents=True, exist_ok=True)
+    schema = pa.schema([(c, pa.string()) for c in KEYS + DEMAND_COLUMNS])
+    with pq.ParquetWriter(out / "rides.parquet", schema) as writer:
+        for feed in demand:
+            try:
+                with zipfile.ZipFile(feed["path"]) as archive:
+                    member = next(n for n in archive.namelist() if n.endswith(".txt") and not n.startswith("__MACOSX/"))
+                    values = _rows(archive, member, DEMAND_COLUMNS)
+            except Exception as error:
+                raise RuntimeError(f"{feed['feed_id']}: cannot read the demand information ZIP") from error
+            count = len(values[DEMAND_COLUMNS[0]])
+            keys = {k: [feed[k]] * count for k in KEYS}
+            writer.write_table(pa.table({**keys, **values}, schema=schema))
+    rows = [{k: feed[k] for k in FEED_KEYS + SOURCE_KEYS} for feed in demand]
+    pq.write_table(pa.Table.from_pylist(rows, schema=feed_schema), out / "files.parquet")

@@ -64,4 +64,4 @@ class ExtensionResourcesTest(TestCase):
         url = "https://api-public.odpt.org/flex.zip"
         with patch.object(odpt, "fetch_file", side_effect=HTTPError(url, 404, "Not Found", {}, None)):
             with self.assertRaisesRegex(RuntimeError, "cannot fetch the declared resource"):
-                odpt._download({"feed_id": "example/flex", "url": url, "expected_format": "GTFS-Flex"}, Path("unused"))
+                odpt._download({"feed_id": "example/flex", "format": "GTFS-Flex", "url": url, "expected_format": "GTFS-Flex"}, Path("unused"))

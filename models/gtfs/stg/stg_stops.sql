@@ -1,5 +1,5 @@
 select
-    organization_id, feed_id, stop_id, stop_code, stop_name, stop_desc,
+    organization_id, feed_id, stop_id, stop_code, stop_name, tts_stop_name, stop_desc,
     try_cast(stop_lat as double) as stop_lat,
     try_cast(stop_lon as double) as stop_lon,
     zone_id, stop_url,
