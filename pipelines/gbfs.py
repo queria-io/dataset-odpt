@@ -104,7 +104,7 @@ def _resource_url(dataset: str, resource_id: str) -> str | None:
 
 
 def systems() -> list[dict]:
-    datasets = list(dict.fromkeys(_datasets("GBFS", "") ))
+    datasets = list(dict.fromkeys(_datasets("", "GBFS") ))
     with ThreadPoolExecutor(WORKERS) as pool:
         found = list(pool.map(_try_system, datasets))
     failed = found.count(False)

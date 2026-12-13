@@ -1,0 +1,13 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 運行日（曜日）
+  en: Service days
+description:
+  ja: 都営の構内経路付き ZIP の運行曜日と期間です。
+  en: Operating days and periods in the Toei feed with station pathways.
+sources:
+- odpt
+primary_key:
+- organization_id
+- feed_id
+- service_id

@@ -1,0 +1,14 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 運行日の例外
+  en: Service exceptions
+description:
+  ja: 都営の構内経路付き ZIP の運行日・運休日の例外です。
+  en: Operating-day exceptions in the Toei feed with station pathways.
+sources:
+- odpt
+primary_key:
+- organization_id
+- feed_id
+- service_id
+- date

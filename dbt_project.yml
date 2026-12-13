@@ -5,7 +5,7 @@ version: "1.0.0"
 # The tables other than feeds copy the GTFS files, so they keep GTFS names.
 vars:
   public_names: true
-  standard_tables: ["gtfs.*", "gbfs.*"]
+  standard_tables: ["gtfs.*", "gbfs.*", "pathways.*"]
 
 profile: "odpt"
 

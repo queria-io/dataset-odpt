@@ -1,0 +1,14 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 通過時刻
+  en: Stop times
+description:
+  ja: 都営の構内経路付き ZIP の便ごとの通過時刻です。stop_id は同じスキーマの stops に対応します。
+  en: Stop times in the Toei feed with station pathways. The stop_id refers to stops in this schema.
+sources:
+- odpt
+primary_key:
+- organization_id
+- feed_id
+- trip_id
+- stop_sequence

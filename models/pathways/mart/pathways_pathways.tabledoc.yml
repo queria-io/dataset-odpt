@@ -1,0 +1,55 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 駅構内の経路
+  en: Station pathways
+description:
+  ja: 都営大江戸線12駅の出入口、のりば、通路などを結ぶ経路です。両端は同じフィードの stops に対応します。
+  en: Connections between entrances, platforms and other points at 12 Toei Oedo Line stations. Both endpoints reference stops in the same feed.
+sources:
+- odpt
+primary_key:
+- organization_id
+- feed_id
+- pathway_id
+columns:
+- name: organization_id
+  title: 組織 ID
+- name: feed_id
+  title: フィード ID
+  description: organization_id と組で feeds と結合します
+- name: pathway_id
+  title: 経路 ID
+- name: from_stop_id
+  title: 出発地点 ID
+  description: stops の stop_id
+- name: to_stop_id
+  title: 到着地点 ID
+  description: stops の stop_id
+- name: pathway_mode
+  title: 移動設備の種類
+  description: 1 通路、2 階段、3 動く歩道、4 エスカレーター、5 エレベーター、6 改札、7 出場専用改札
+- name: is_bidirectional
+  title: 進行方向
+  description: 0 一方向、1 双方向
+- name: length
+  title: 経路の長さ（m）
+- name: traversal_time
+  title: 通過にかかる時間（秒）
+- name: stair_count
+  title: 階段の段数
+  description: 出発地点から到着地点に向かって上りなら正、下りなら負
+- name: max_slope
+  title: 最大勾配
+  description: 高さの変化を水平距離で割った比。上りなら正、下りなら負
+- name: min_width
+  title: 最小幅（m）
+- name: signposted_as
+  title: 順方向の案内表示
+- name: reversed_signposted_as
+  title: 逆方向の案内表示
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT カタログページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: ZIP の SHA-256。feeds の sha256 に対応します

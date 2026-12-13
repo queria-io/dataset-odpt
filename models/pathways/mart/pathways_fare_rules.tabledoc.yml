@@ -1,0 +1,9 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 運賃の区間
+  en: Fare sections
+description:
+  ja: 都営の構内経路付き ZIP の運賃が適用される区間です。
+  en: Sections to which fares apply in the Toei feed with station pathways.
+sources:
+- odpt

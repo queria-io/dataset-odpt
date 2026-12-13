@@ -1,0 +1,33 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 駅構内の階層
+  en: Station levels
+description:
+  ja: 都営の構内経路付き ZIP に含まれる階層です。
+  en: Levels from the Toei GTFS ZIP with station pathways.
+sources:
+- odpt
+primary_key:
+- organization_id
+- feed_id
+- level_id
+columns:
+- name: organization_id
+  title: 組織 ID
+- name: feed_id
+  title: フィード ID
+  description: organization_id と組で feeds と結合します
+- name: level_id
+  title: 階層 ID
+  description: 同じフィードの stops.level_id と結合します
+- name: level_index
+  title: 階層の相対位置
+  description: 地上階は 0、地下は負、地上より上は正。中間階には小数を使えます
+- name: level_name
+  title: 階層の案内名
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT カタログページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: ZIP の SHA-256。feeds の sha256 に対応します

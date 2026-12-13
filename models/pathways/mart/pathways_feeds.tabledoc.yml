@@ -1,0 +1,86 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: フィードの一覧
+  en: Feeds
+description:
+  ja: |-
+    都営の構内経路付き GTFS の配布元、利用条件、取得した ZIP のバージョンです。構内経路の対象は大江戸線12駅です。
+
+    - 利用条件はフィードごとに違います（license）。CC BY のフィードを使うときは credit_name と対象データ名をクレジットに書いてください
+    - 大会期間限定の配布元と取得期限は resource_url と source_available_through で確認できます
+    - 複数のバージョンがあるデータセットからは、今日までに公開が始まった最新のバージョンだけを取り込んでいます。運行の終わった時刻表は入っていません
+  en: |-
+    Source, terms, and version of the Toei GTFS ZIP with station pathways at 12 Oedo Line stations.
+
+    - Terms of use differ by feed (license). When using a CC BY feed, credit credit_name and the title of the source data.
+    - For contest feeds, resource_url and source_available_through identify the source and its last scheduled distribution date.
+    - For datasets that have multiple versions, only the latest version whose publication has started by today is imported. Timetables that are no longer in service are not included.
+primary_key:
+- organization_id
+- feed_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: organization_name
+  title: 組織名
+- name: feed_id
+  title: フィード ID
+  description: 構内経路付き ZIP のフィード ID（train-toei/pathways）
+- name: feed_name
+  title: フィード名
+- name: license
+  title: ライセンス
+  description: CC BY 4.0 か CC0 1.0
+  dimension: categorical
+- name: license_url
+  title: ライセンスの URL
+- name: resource_id
+  title: リソース ID
+  description: データカタログのリソースの ID。バージョンごとに変わります
+- name: resource_name
+  title: リソース名
+- name: issued_date
+  title: バージョンの日付
+  description: ファイルの URL の date。日付の付かないファイルは NULL
+- name: publisher_name
+  title: 作成者
+  description: feed_info.txt の feed_publisher_name
+- name: feed_version
+  title: フィードのバージョン
+  description: feed_info.txt の feed_version
+- name: feed_start_date
+  title: データの開始日
+  description: feed_info.txt の feed_start_date
+- name: feed_end_date
+  title: データの終了日
+  description: feed_info.txt の feed_end_date
+- name: source_url
+  title: 掲載ページの URL
+  description: フィードの ODPT のデータカタログのページ
+- name: file_url
+  title: URL
+  description: 取得した zip の URL
+- name: sha256
+  title: SHA-256
+  description: zip の SHA-256。ほかのテーブルの source_sha256 に当たります
+- name: bytes
+  title: バイト数
+- name: media_type
+  title: メディアタイプ
+- name: retrieved_at
+  title: 取得日時
+  description: 取得した日時（UTC）
+- name: resource_url
+  title: 個別リソースの URL
+  description: 取得時に確認した元データのリソースページ
+- name: credit_name
+  title: クレジットに記載する提供者名
+  description: 配布ページ指定の提供者名。指定がない場合はカタログの組織名
+- name: source_available_through
+  title: 配布元の公開終了予定日
+  description: 大会期間限定リソースの配布元での公開終了予定日。再配布許諾や運行予定の終了日とは異なります

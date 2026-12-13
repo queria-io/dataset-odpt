@@ -7,12 +7,12 @@ description:
     取り込んだ需要情報（rides）のファイルの一覧です。1 行が 1 ファイルで、利用条件と取得したファイルの列があります。
 
     - feed_id は gtfs.feeds の同じ feed_id の時刻表に当たります
-    - 利用条件は CC BY 4.0 です。使うときは organization_name をクレジットに書いてください
+    - 利用条件は CC BY 4.0 です。使うときは credit_name をクレジットに書いてください
   en: |-
     The list of imported demand information (rides) files. Each row is one file, with its terms of use and the retrieved file.
 
     - feed_id matches the same feed_id in gtfs.feeds.
-    - The terms of use are CC BY 4.0. When using it, credit organization_name.
+    - The terms of use are CC BY 4.0. When using it, credit credit_name.
 primary_key:
 - organization_id
 - feed_id
@@ -42,6 +42,15 @@ columns:
   description: データカタログのリソースの ID
 - name: resource_name
   title: リソース名
+- name: resource_url
+  title: リソースの URL
+  description: ODPT のデータカタログのリソースのページ
+- name: credit_name
+  title: クレジットに書く提供者名
+  description: ODPT のデータカタログの「コンテンツ等の提供者名」
+- name: source_available_through
+  title: 配布の期限
+  description: 大会期間限定の配布の最終日（日本時間）。この日の翌日から取り込みません
 - name: source_url
   title: 掲載ページの URL
   description: ODPT のデータカタログのページ

@@ -1,0 +1,13 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 路線
+  en: Routes
+description:
+  ja: 都営の構内経路付き ZIP の路線です。
+  en: Routes in the Toei feed with station pathways.
+sources:
+- odpt
+primary_key:
+- organization_id
+- feed_id
+- route_id

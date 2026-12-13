@@ -4,15 +4,17 @@ title:
   en: Stop times
 description:
   ja: |-
-    便ごとの停留所の到着・出発の時刻です。1 行が 1 便の 1 停車です。
+    便ごとの到着・出発時刻と、デマンド交通の乗降可能時間帯です。1 行が 1 便の 1 停車または乗降枠です。
 
     - 時刻は運行日の 0 時からで、日付をまたぐ便は 24 時を超えます（25:10:00 など）
+    - デマンド交通の乗降枠では、location_group_id で候補停留所を、時間窓と予約ルールの列で利用条件を確認できます
     - 途中の停車は時刻が空のことがあります（GTFS で省ける）。前後の停車から補ってください
     - デマンド交通（GTFS-Flex）の便は、stop_id と時刻の代わりに location_group_id と乗降できる時間帯（start_pickup_drop_off_window・end_pickup_drop_off_window）を持ちます。予約の決まりは booking_rules にあります
   en: |-
-    Arrival and departure times at stops for each trip. Each row is one stop of one trip.
+    Arrival and departure times and pickup or drop-off windows for each trip. Each row is one stop or window in one trip.
 
     - Times are counted from 0:00 of the service day, so trips that cross midnight exceed 24:00 (for example, 25:10:00).
+    - For demand-responsive service, use location_group_id to find eligible stops and the pickup and drop-off windows and booking-rule IDs for service conditions.
     - Times may be empty for intermediate stops (GTFS allows omitting them). Interpolate from the stops before and after.
     - Trips of demand-responsive transport (GTFS-Flex) have location_group_id and a pick-up/drop-off time window (start_pickup_drop_off_window, end_pickup_drop_off_window) instead of stop_id and times. The booking rules are in booking_rules.
 primary_key:
