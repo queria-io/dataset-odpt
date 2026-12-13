@@ -1,0 +1,13 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 事業者
+  en: Agencies
+description:
+  ja: 都営の構内経路付き ZIP の事業者です。
+  en: Agencies in the Toei feed with station pathways.
+sources:
+- odpt
+primary_key:
+- organization_id
+- feed_id
+- agency_id

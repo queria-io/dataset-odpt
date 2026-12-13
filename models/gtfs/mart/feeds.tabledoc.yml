@@ -4,14 +4,16 @@ title:
   en: Feeds
 description:
   ja: |-
-    取り込んだ GTFS-JP のフィードの一覧です。1 行が 1 フィードで、利用条件・バージョン・取得したファイルの列があります。
+    取り込んだ GTFS のフィードの一覧です。1 行が 1 フィードで、利用条件・バージョン・取得したファイルの列があります。
 
-    - 利用条件はフィードごとに違います（license）。CC BY のフィードを使うときは organization_name をクレジットに書いてください
+    - 利用条件はフィードごとに違います（license）。CC BY のフィードを使うときは credit_name と対象データ名をクレジットに書いてください
+    - 大会期間限定の配布元と取得期限は resource_url と source_available_through で確認できます
     - 複数のバージョンがあるデータセットからは、今日までに公開が始まった最新のバージョンだけを取り込んでいます。運行の終わった時刻表は入っていません
   en: |-
-    The list of imported GTFS-JP feeds. Each row is one feed, with its terms of use, version, and retrieved files.
+    The list of imported GTFS feeds. Each row is one feed, with its terms of use, version, and retrieved files.
 
-    - Terms of use differ by feed (license). When using a CC BY feed, credit organization_name.
+    - Terms of use differ by feed (license). When using a CC BY feed, credit credit_name and the title of the source data.
+    - For contest feeds, resource_url and source_available_through identify the source and its last scheduled distribution date.
     - For datasets that have multiple versions, only the latest version whose publication has started by today is imported. Timetables that are no longer in service are not included.
 primary_key:
 - organization_id
@@ -73,3 +75,12 @@ columns:
 - name: retrieved_at
   title: 取得日時
   description: 取得した日時（UTC）
+- name: resource_url
+  title: 個別リソースの URL
+  description: 取得時に確認した元データのリソースページ
+- name: credit_name
+  title: クレジットに記載する提供者名
+  description: 配布ページ指定の提供者名。指定がない場合はカタログの組織名
+- name: source_available_through
+  title: 配布元の公開終了予定日
+  description: 大会期間限定リソースの配布元での公開終了予定日。再配布許諾や運行予定の終了日とは異なります

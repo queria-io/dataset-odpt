@@ -1,0 +1,32 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: グループ内の乗降地点
+  en: Stops in location groups
+description:
+  ja: 各乗降地点グループに属する停留所です。1つの停留所が複数のグループに属することがあります。
+  en: Stops assigned to each location group. A stop may belong to multiple groups.
+sources:
+- odpt
+primary_key:
+- organization_id
+- feed_id
+- location_group_id
+- stop_id
+columns:
+- name: organization_id
+  title: 組織 ID
+- name: feed_id
+  title: フィード ID
+  description: organization_id と組で feeds と結合します
+- name: location_group_id
+  title: 乗降地点グループ ID
+  description: 同じフィードの location_groups に対応します
+- name: stop_id
+  title: 停留所 ID
+  description: 同じフィードの stops に対応します
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT カタログページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: ZIP の SHA-256。feeds の sha256 に対応します

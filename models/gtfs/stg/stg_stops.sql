@@ -6,5 +6,5 @@ select
     coalesce(try_cast(location_type as integer), 0) as location_type,
     parent_station, stop_timezone,
     try_cast(wheelchair_boarding as integer) as wheelchair_boarding,
-    platform_code
+    platform_code, tts_stop_name, level_id
 from {{ ref('raw_stops') }}

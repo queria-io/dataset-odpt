@@ -4,14 +4,16 @@ title:
   en: Stop times
 description:
   ja: |-
-    便ごとの停留所の到着・出発の時刻です。1 行が 1 便の 1 停車です。
+    便ごとの到着・出発時刻と、デマンド交通の乗降可能時間帯です。1 行が 1 便の 1 停車または乗降枠です。
 
     - 時刻は運行日の 0 時からで、日付をまたぐ便は 24 時を超えます（25:10:00 など）
+    - デマンド交通の乗降枠では、location_group_id で候補停留所を、時間窓と予約ルールの列で利用条件を確認できます
     - 途中の停車は時刻が空のことがあります（GTFS で省ける）。前後の停車から補ってください
   en: |-
-    Arrival and departure times at stops for each trip. Each row is one stop of one trip.
+    Arrival and departure times and pickup or drop-off windows for each trip. Each row is one stop or window in one trip.
 
     - Times are counted from 0:00 of the service day, so trips that cross midnight exceed 24:00 (for example, 25:10:00).
+    - For demand-responsive service, use location_group_id to find eligible stops and the pickup and drop-off windows and booking-rule IDs for service conditions.
     - Times may be empty for intermediate stops (GTFS allows omitting them). Interpolate from the stops before and after.
 primary_key:
 - organization_id
@@ -66,6 +68,27 @@ columns:
   title: 時刻の精度
   description: 1 正確、0 おおよそ
   dimension: categorical
+- name: location_group_id
+  title: 乗降地点グループ ID
+  description: organization_id と feed_id を含めて location_groups と結合します
+- name: start_pickup_drop_off_window
+  title: 乗降可能時間帯の開始
+  description: H:MM:SS。運行日の 0 時からの時刻
+- name: end_pickup_drop_off_window
+  title: 乗降可能時間帯の終了
+  description: H:MM:SS。運行日の 0 時からの時刻
+- name: start_pickup_drop_off_window_seconds
+  title: 乗降可能時間帯の開始（秒）
+  description: 運行日の 0 時からの秒
+- name: end_pickup_drop_off_window_seconds
+  title: 乗降可能時間帯の終了（秒）
+  description: 運行日の 0 時からの秒
+- name: pickup_booking_rule_id
+  title: 乗車の予約ルール ID
+  description: organization_id と feed_id を含めて booking_rules と結合します
+- name: drop_off_booking_rule_id
+  title: 降車の予約ルール ID
+  description: organization_id と feed_id を含めて booking_rules と結合します
 - name: source_url
   title: 出典の URL
   description: フィードの ODPT のデータカタログのページ

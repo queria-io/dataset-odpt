@@ -1,0 +1,30 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 乗降地点グループ
+  en: Pickup and drop-off location groups
+description:
+  ja: デマンド交通の乗降候補地点をまとめたグループです。構成する停留所は location_group_stops で参照できます。
+  en: Groups of eligible stops for on-demand pickup or drop-off. Find their members in location_group_stops.
+sources:
+- odpt
+primary_key:
+- organization_id
+- feed_id
+- location_group_id
+columns:
+- name: organization_id
+  title: 組織 ID
+- name: feed_id
+  title: フィード ID
+  description: organization_id と組で feeds と結合します
+- name: location_group_id
+  title: 乗降地点グループ ID
+  description: 同じフィードの stop_times と location_group_stops に対応します
+- name: location_group_name
+  title: グループ名
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT カタログページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: ZIP の SHA-256。feeds の sha256 に対応します

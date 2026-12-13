@@ -1,0 +1,56 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: デマンド交通の予約ルール
+  en: On-demand booking rules
+description:
+  ja: デマンド交通を予約できる日時、連絡先、案内文などです。stop_times の乗車・降車の予約ルール ID からそれぞれ結合します。
+  en: Booking deadlines, contact details and messages for on-demand services. Reference these rules through pickup and drop-off booking IDs in stop_times.
+sources:
+- odpt
+primary_key:
+- organization_id
+- feed_id
+- booking_rule_id
+columns:
+- name: organization_id
+  title: 組織 ID
+- name: feed_id
+  title: フィード ID
+  description: organization_id と組で feeds と結合します
+- name: booking_rule_id
+  title: 予約ルール ID
+- name: booking_type
+  title: 予約方式
+  description: 0 即時、1 当日の事前予約、2 前日以前の予約
+- name: prior_notice_duration_min
+  title: 当日の最短事前予約時間（分）
+- name: prior_notice_duration_max
+  title: 当日の最長事前予約時間（分）
+- name: prior_notice_last_day
+  title: 予約締切日（運行日の何日前か）
+- name: prior_notice_last_time
+  title: 予約締切日の締切時刻
+- name: prior_notice_start_day
+  title: 予約受付開始日（運行日の何日前か）
+- name: prior_notice_start_time
+  title: 予約受付開始日の受付時刻
+- name: prior_notice_service_id
+  title: 予約日の計算に使う運行区分 ID
+- name: message
+  title: 共通の予約案内文
+- name: pickup_message
+  title: 乗車時の予約案内文
+- name: drop_off_message
+  title: 降車時の予約案内文
+- name: phone_number
+  title: 予約先の電話番号
+- name: info_url
+  title: 予約方法の案内 URL
+- name: booking_url
+  title: 予約受付 URL
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT カタログページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: ZIP の SHA-256。feeds の sha256 に対応します

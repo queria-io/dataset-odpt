@@ -1,0 +1,78 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 停留所・駅
+  en: Stops and stations
+description:
+  ja: |-
+    都営の構内経路付き ZIP に含まれる駅、のりば、出入口、通路上の地点などです。
+
+    - pathways の from_stop_id、to_stop_id と結合すると、構内経路の端点を取得できます
+    - level_id がある地点は levels に結合すると階層を取得できます
+  en: |-
+    Stations, platforms, entrances and other points in the Toei GTFS ZIP with station pathways.
+
+    - Join to pathways on from_stop_id or to_stop_id to find both ends of a connection.
+    - Join to levels on level_id to find the level of a point.
+primary_key:
+- organization_id
+- feed_id
+- stop_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: stop_id
+  title: 停留所・標柱 ID
+  description: フィードの中の ID
+- name: stop_code
+  title: 停留所・標柱番号
+- name: stop_name
+  title: 名前
+- name: stop_desc
+  title: 説明
+- name: stop_lat
+  title: 緯度
+- name: stop_lon
+  title: 経度
+- name: zone_id
+  title: 運賃エリア ID
+  description: fare_rules の origin_id・destination_id に当たる
+- name: stop_url
+  title: URL
+- name: location_type
+  title: 種類
+  description: 0 のりば、1 駅、2 出入口、3 通路上の地点、4 乗車エリア
+  dimension: categorical
+- name: parent_station
+  title: 親の停留所 ID
+  description: 地点が属する駅またはのりばの stop_id
+- name: stop_timezone
+  title: タイムゾーン
+- name: wheelchair_boarding
+  title: 車いすでの乗車
+  description: 0 不明、1 可、2 不可
+  dimension: categorical
+- name: platform_code
+  title: のりば番号
+- name: tts_stop_name
+  title: 名前の読み上げ用テキスト
+  description: データ提供者が指定した読み上げ用の停留所名
+- name: level_id
+  title: 階層 ID
+  description: organization_id と feed_id を含めて levels と結合できます
+- name: geometry
+  title: 位置
+  description: 地点の POINT。緯度・経度が範囲外なら NULL
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した zip の SHA-256。feeds の sha256 に当たります

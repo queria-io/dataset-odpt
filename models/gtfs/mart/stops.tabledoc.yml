@@ -61,6 +61,9 @@ columns:
   dimension: categorical
 - name: platform_code
   title: のりば番号
+- name: tts_stop_name
+  title: 名前の読み上げ用テキスト
+  description: データ提供者が指定した読み上げ用の停留所名
 - name: geometry
   title: 位置
   description: 地点の POINT。緯度・経度が範囲外なら NULL

@@ -1,0 +1,9 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 名前の読みと他言語
+  en: Transliteration and translations
+description:
+  ja: 都営の構内経路付き ZIP の読み仮名と他言語表記です。
+  en: Transliterations and translations in the Toei feed with station pathways.
+sources:
+- odpt

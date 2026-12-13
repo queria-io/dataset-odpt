@@ -1,14 +1,14 @@
 # 公共交通オープンデータセンターの時刻表
 
-[公共交通オープンデータセンター](https://www.odpt.org/)（ODPT）が配る GTFS-JP のうち、CC BY 4.0 と CC0 1.0 で提供される時刻表を、SQL で使えるテーブルにしたデータセットです。都営地下鉄・東京さくらトラム・日暮里・舎人ライナー・都バスと、地方の路線バス・コミュニティバス・路面電車・船の約 60 フィードを、GTFS のファイルごとに 1 つのテーブルにまとめています。
+[公共交通オープンデータセンター](https://www.odpt.org/)（ODPT）が配る GTFS-JP のうち、CC BY 4.0 と CC0 1.0 で提供される時刻表を、SQL で使えるテーブルにしたデータセットです。都営地下鉄・東京さくらトラム・日暮里・舎人ライナー・都バスと、地方の路線バス・コミュニティバス・路面電車・船の約 60 フィードを、GTFS のファイルごとに 1 つのテーブルにまとめています。デマンド交通の GTFS-Flex と、都営大江戸線 12 駅の構内経路を含む GTFS-Pathways も収録します。
 
 ## 出典と利用条件
 
 - 出典: 公共交通オープンデータセンターで提供される各事業者・自治体の GTFS-JP（[データカタログサイト](https://ckan.odpt.org/)）
-- 利用条件はフィードごとに `feeds` の `license`（CC BY 4.0 か CC0 1.0）です。CC BY 4.0 のフィードを使うときは、ODPT の案内に従い「【提供者名】、【データの名称】、クリエイティブ・コモンズ・ライセンス 表示 4.0 国際」の形でクレジットを書いてください（提供者名は `organization_name`、名称は `feed_name`）
+- 利用条件はフィードごとに `feeds` の `license`（CC BY 4.0 か CC0 1.0）です。CC BY 4.0 のフィードを使うときは、ODPT の案内に従い「【提供者名】、【データの名称】、クリエイティブ・コモンズ・ライセンス 表示 4.0 国際」の形でクレジットを書いてください（提供者名は `credit_name`、名称はデータセットなら `feed_name`、個別ファイルなら `resource_name`）。個別リソースとライセンスは `resource_url` と `license_url` にあります。
 - Queria が加工したもので、事業者が内容を保証するものではありません。時刻表の内容は各事業者に問い合わせず、このリポジトリの Issue でお知らせください
 - 公共交通オープンデータ基本ライセンスとチャレンジ限定ライセンスのデータ（東京メトロ・JR 東日本などの多く）は再配布できないので、収録していません
-- 値は変えず、フィードに書かれたままを収録しています
+- フィードの値を基に、型を設定し、座標や運行日開始からの秒数を追加しています
 
 ## テーブル
 
@@ -29,6 +29,17 @@
 | `gtfs.fare_attributes` | 運賃（fare_attributes.txt） |
 | `gtfs.fare_rules` | 運賃の区間（fare_rules.txt） |
 | `gtfs.translations` | 名前の読み仮名と他言語（translations.txt） |
+| `gtfs.location_groups` | デマンド交通の乗降地点グループ（location_groups.txt） |
+| `gtfs.location_group_stops` | グループ内の停留所（location_group_stops.txt） |
+| `gtfs.booking_rules` | デマンド交通の予約条件（booking_rules.txt） |
+| `pathways.pathways` | 駅構内の通路・階段・エレベーターなど（pathways.txt） |
+| `pathways.levels` | 駅構内の階層（levels.txt） |
+| `pathways.stops` | 構内経路の端点となる出入口や通路上の地点、時刻表が参照するのりばなど（stops.txt） |
+| `pathways.feeds` | 構内経路付き ZIP の出典・利用条件・バージョン |
+
+都営の構内経路付きフィードは `pathways` にまとまっています。構内経路から時刻表を引くときは、同じ ZIP の `pathways.stop_times`、`pathways.trips`、`pathways.routes` を使います。通常版の `gtfs` にある `train-toei` は従来どおりのフィードです。
+
+デマンド交通の乗降枠は、`gtfs.stop_times` の時間窓と `location_group_id` を使います。候補停留所は `gtfs.location_group_stops`、予約条件は `gtfs.booking_rules` に結合できます。結合には `organization_id` と `feed_id` も含めます。
 
 ## 使い方
 
@@ -52,6 +63,8 @@ ORDER BY stations DESC;
 - 同じ路線が GTFS データリポジトリ（Queria の `gtfs_data`）にも載っていることがあります。データセットは配布元ごとに分けているので、両方を使うときは重なりに気を付けてください
 - 時刻は運行日の 0 時からの時刻で、日付をまたぐ便は 24 時を超えます。`arrival_seconds`・`departure_seconds` は同じ時刻を秒で表した列です
 - GTFS-JP の仕様にない列と、`agency_jp.txt`・`office_jp.txt`・`routes_jp.txt` などの GTFS-JP 独自のファイルは収録していません
+
+- 大会期間限定の都営 GTFS-Pathways と GTFS-Flex 15 本は、配布元が CC BY 4.0 と表示しています。大会の配布終了日（2027 年 3 月 12 日）まで取得し、以後の更新から外します。配布終了日は `feeds.source_available_through` で確認できます。配布停止後も、取得済み ZIP に対する CC BY 4.0 の許諾は続きます。 [大会日程](https://challenge2026.odpt.org/ja/outline.html)・[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en)
 
 ## 更新
 
