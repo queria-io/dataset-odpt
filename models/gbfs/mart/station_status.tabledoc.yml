@@ -1,0 +1,65 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: ポートの空き台数の履歴
+  en: Station availability history
+description:
+  ja: |-
+    シェアサイクルのポートごとの空き台数の履歴です。1 行が 1 システムの 1 ポートの 1 回の取得で、数時間おきに取得した行が積まれます。
+
+    - 取得の時刻は snapshot_at（事業者が空き台数を更新した時刻）です。同じ取得の行は同じ snapshot_at を持ちます
+    - last_reported はそのポートが最後に報告した時刻です。snapshot_at より古いことがあります
+    - 取得を始めた日より前の履歴はありません。取得できなかった時間は行が抜けます
+    - 台数は num_bikes_available（借りられる台数）と num_docks_available（返せる空き）です。ポートごとの収容台数は stations の capacity です
+    - vehicle_types_available と vehicle_docks_available は、車両の種類ごとの台数の JSON です（ハローサイクリングだけ）
+  en: |-
+    The history of available bikes at each bike-sharing station. Each row is one retrieval of one station of one system; rows are added every few hours.
+
+    - snapshot_at is the time the operator updated the availability. Rows of the same retrieval share snapshot_at.
+    - last_reported is the last time the station reported. It can be older than snapshot_at.
+    - There is no history before retrieval started. Retrievals that failed leave gaps.
+    - The counts are num_bikes_available (bikes you can rent) and num_docks_available (free docks to return to). The capacity of each station is capacity in stations.
+    - vehicle_types_available and vehicle_docks_available are JSON with the counts per vehicle type (HELLO CYCLING only).
+primary_key:
+- system_id
+- snapshot_at
+- station_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: system_id
+  title: システム ID
+  description: systems と結合します
+- name: station_id
+  title: ポート ID
+  description: stations と結合します
+- name: snapshot_at
+  title: 取得の時刻
+  description: 事業者が空き台数を更新した時刻（UTC）
+- name: last_reported
+  title: 最後に報告した時刻
+  description: UTC
+- name: is_installed
+  title: 設置されているか
+- name: is_renting
+  title: 借りられるか
+- name: is_returning
+  title: 返せるか
+- name: num_bikes_available
+  title: 借りられる台数
+- name: num_bikes_disabled
+  title: 使えない台数
+- name: num_docks_available
+  title: 返せる空きの数
+- name: num_docks_disabled
+  title: 使えない空きの数
+- name: vehicle_types_available
+  title: 借りられる台数（車両の種類ごと）
+  description: JSON
+- name: vehicle_docks_available
+  title: 返せる空き（車両の種類ごと）
+  description: JSON
+- name: source_url
+  title: 出典の URL
+  description: システムの ODPT のデータカタログのページ

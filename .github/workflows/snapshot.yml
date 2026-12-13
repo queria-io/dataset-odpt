@@ -1,0 +1,24 @@
+name: Snapshot
+
+on:
+  # 3 時間ごと（日本時間の 2 時 47 分から）。シェアサイクルの空き台数の履歴を積む。
+  # GitHub の定期実行は混む毎時 0 分に遅れやすいので、半端な分にする
+  schedule:
+    - cron: "47 17,20,23,2,5,8,11,14 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: odpt
+      mode: snapshot
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

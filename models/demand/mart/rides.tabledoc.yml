@@ -1,0 +1,59 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: デマンド交通の利用実績
+  en: Demand-responsive transport rides
+description:
+  ja: |-
+    デマンド交通の利用実績（需要情報）です。1 行が 1 回の乗車です。
+
+    - 乗った標柱（pickup_stop_id）と降りた標柱（drop_off_stop_id）は、gtfs.stops の stop_id です。同じ feed_id の行と結合します
+    - 同じ時間帯に同じ区間を乗った行は、別の乗車でも同じ値になります。行を数えると乗車の回数になります（乗った人数ではありません）
+    - 時刻は実績を秒まで書くものと、予定を分まで書くものがあります
+    - gtfs.feeds の format が GTFS-Flex のフィードのうち、利用実績を公開しているものだけが入っています
+  en: |-
+    Usage records (demand information) of demand-responsive transport. Each row is one ride.
+
+    - pickup_stop_id and drop_off_stop_id are stop_id values of gtfs.stops. Join them with rows of the same feed_id.
+    - Different rides over the same section in the same time window can have identical values. Counting rows gives the number of rides (not the number of passengers).
+    - Some feeds record times to the second as measured, and others record planned times to the minute.
+    - Only feeds in gtfs.feeds with format GTFS-Flex that publish usage records are included.
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+- name: feed_id
+  title: フィード ID
+  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+- name: route_id
+  title: 路線 ID
+  description: gtfs.routes と結合します
+- name: pickup_stop_id
+  title: 乗った標柱 ID
+  description: gtfs.stops と結合します
+- name: drop_off_stop_id
+  title: 降りた標柱 ID
+  description: gtfs.stops と結合します
+- name: pickup_date
+  title: 乗った日
+- name: pickup_time
+  title: 乗った時刻
+  description: H:MM:SS
+- name: drop_off_time
+  title: 降りた時刻
+  description: H:MM:SS
+- name: pickup_seconds
+  title: 乗った時刻（秒）
+  description: 運行日の 0 時からの秒
+- name: drop_off_seconds
+  title: 降りた時刻（秒）
+  description: 運行日の 0 時からの秒
+- name: source_url
+  title: 出典の URL
+  description: フィードの ODPT のデータカタログのページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した需要情報の zip の SHA-256。demand.files の sha256 に当たります

@@ -8,11 +8,13 @@ description:
 
     - 時刻は運行日の 0 時からで、日付をまたぐ便は 24 時を超えます（25:10:00 など）
     - 途中の停車は時刻が空のことがあります（GTFS で省ける）。前後の停車から補ってください
+    - デマンド交通（GTFS-Flex）の便は、stop_id と時刻の代わりに location_group_id と乗降できる時間帯（start_pickup_drop_off_window・end_pickup_drop_off_window）を持ちます。予約の決まりは booking_rules にあります
   en: |-
     Arrival and departure times at stops for each trip. Each row is one stop of one trip.
 
     - Times are counted from 0:00 of the service day, so trips that cross midnight exceed 24:00 (for example, 25:10:00).
     - Times may be empty for intermediate stops (GTFS allows omitting them). Interpolate from the stops before and after.
+    - Trips of demand-responsive transport (GTFS-Flex) have location_group_id and a pick-up/drop-off time window (start_pickup_drop_off_window, end_pickup_drop_off_window) instead of stop_id and times. The booking rules are in booking_rules.
 primary_key:
 - organization_id
 - feed_id
@@ -36,7 +38,7 @@ columns:
   description: 便の中で増えていく番号。連番とは限らない
 - name: stop_id
   title: 標柱 ID
-  description: stops と結合します
+  description: stops と結合します。GTFS-Flex の停車は空で、代わりに location_group_id を持ちます
 - name: arrival_time
   title: 到着時刻
   description: H:MM:SS
@@ -66,6 +68,39 @@ columns:
   title: 時刻の精度
   description: 1 正確、0 おおよそ
   dimension: categorical
+- name: location_group_id
+  title: 乗降できる場所のまとまりの ID
+  description: GTFS-Flex の停車で、乗り降りできる標柱のまとまり。location_group_stops と結合します
+- name: location_id
+  title: 乗降できる区域の ID
+  description: GTFS-Flex の locations.geojson の区域の ID。この表のフィードにはまだありません
+- name: start_pickup_drop_off_window
+  title: 乗降できる時間帯の開始
+  description: GTFS-Flex の停車で、乗り降りできる最初の時刻。H:MM:SS
+- name: end_pickup_drop_off_window
+  title: 乗降できる時間帯の終了
+  description: GTFS-Flex の停車で、乗り降りできる最後の時刻。H:MM:SS
+- name: start_pickup_drop_off_window_seconds
+  title: 乗降できる時間帯の開始（秒）
+  description: 運行日の 0 時からの秒
+- name: end_pickup_drop_off_window_seconds
+  title: 乗降できる時間帯の終了（秒）
+  description: 運行日の 0 時からの秒
+- name: pickup_booking_rule_id
+  title: 乗車の予約の決まり ID
+  description: booking_rules と結合します
+- name: drop_off_booking_rule_id
+  title: 降車の予約の決まり ID
+  description: booking_rules と結合します
+- name: mean_duration_factor
+  title: 所要時間の係数（平均）
+  description: GTFS-Flex の区域内の移動時間の見積もり。平均の所要時間の係数
+- name: mean_duration_offset
+  title: 所要時間の加算（平均、分）
+- name: safe_duration_factor
+  title: 所要時間の係数（余裕を見た値）
+- name: safe_duration_offset
+  title: 所要時間の加算（余裕を見た値、分）
 - name: source_url
   title: 出典の URL
   description: フィードの ODPT のデータカタログのページ

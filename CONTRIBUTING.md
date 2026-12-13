@@ -16,8 +16,14 @@ scripts/build.sh   # fdl clone → python main.py → fdl commit
 - 取得するのは、登録なしで取れる api-public.odpt.org の zip だけです。説明に「コンテスト期間限定」とあるリソースは除きます
 - 版（URL の date）が並ぶデータセットは、今日までに始まった最新の版を取ります。運行日（calendar・calendar_dates）がすべて過ぎたフィードは除きます
 - 各フィードの GTFS のファイルを読み、ファイルごとに 1 つの Parquet（値はすべて文字列）に書きます。読むのは GTFS・GTFS-JP の仕様にある列だけです。文字コードは UTF-8 で読み、読めなければ Shift_JIS（cp932）で読みます
+- GTFS-Flex（形式 GTFS-Flex）のデータセットも同じように取ります。並んでいる zip のうち、形式が gtfs-flex のものが時刻表、形式が zip で名前に「需要情報」を含むものが需要情報（`demand`）です。時刻表には GTFS の標準のファイルに加えて booking_rules・location_groups・location_group_stops があります
+- `pipelines/gbfs.py` は、形式 GBFS のデータセットのうち、ライセンスの欄に CC BY 4.0 があるものを取ります。システムごとの gbfs.json から station_information・station_status・system_information・vehicle_types をたどります。空き台数（`gbfs.station_status`）は incremental で、前の版の行は残して、今回の取得の行を足します（`system_id` と `snapshot_at` で置き換えるので、同じ取得を流し直しても重なりません）
 - 取得に失敗したフィードは飛ばします。全体の 5% を超えて失敗したらビルドを止めます
 - 型は dbt の stg で付けます。読めない値（数でない数など）は NULL にします
+
+## 空き台数の履歴
+
+`.github/workflows/snapshot.yml` が 3 時間おきに共通の Apply を `mode: snapshot` で呼びます。`main.py` は `SYNC_MODE=snapshot` のとき、`pipelines/gbfs.py` だけを実行して `dbt build --select gbfs` を流し、時刻表の表は前の版のファイルをそのまま持ち越します。間隔を変えるときは、このワークフローの cron を直します。手元で試すときは `SYNC_MODE=snapshot DBT_PROFILES_DIR=ci uv run python main.py` で、ローカルの DuckDB に積まれます。
 
 ## PR でのビルド確認
 

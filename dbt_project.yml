@@ -5,7 +5,7 @@ version: "1.0.0"
 # The tables other than feeds copy the GTFS files, so they keep GTFS names.
 vars:
   public_names: true
-  standard_tables: ["gtfs.*"]
+  standard_tables: ["gtfs.*", "gbfs.*"]
 
 profile: "odpt"
 
@@ -23,6 +23,16 @@ models:
     +materialized: table
     # raw は取得したまま、stg は型付け。どちらも mart の SQL に展開し、テーブルは作らない
     gtfs:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    gbfs:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    demand:
       raw:
         +materialized: ephemeral
       stg:
