@@ -36,8 +36,8 @@ columns:
 - name: stop_name
   title: 名前
 - name: tts_stop_name
-  title: 読み上げの名前
-  description: 音声で読み上げるときの名前（GTFS-Flex のフィードにある）
+  title: 名前の読み上げ用テキスト
+  description: データ提供者が指定した読み上げ用の停留所名
 - name: stop_desc
   title: 説明
 - name: stop_lat
@@ -64,9 +64,9 @@ columns:
   dimension: categorical
 - name: platform_code
   title: のりば番号
-- name: tts_stop_name
-  title: 名前の読み上げ用テキスト
-  description: データ提供者が指定した読み上げ用の停留所名
+- name: tts_stop_name_1
+  title: 名前の読み上げ用テキスト（複製）
+  description: tts_stop_name と同じ値
 - name: geometry
   title: 位置
   description: 地点の POINT。緯度・経度が範囲外なら NULL
