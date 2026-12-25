@@ -29,37 +29,73 @@ spatial_coverage:
 - JP
 columns:
 - name: system_id
-  title: システム ID
-  description: systems と結合します
+  title:
+    ja: システム ID
+    en: System ID
+  description:
+    ja: systems と結合します
+    en: Joins with systems
 - name: station_id
-  title: ポート ID
-  description: stations と結合します
+  title:
+    ja: ポート ID
+    en: Port ID
+  description:
+    ja: stations と結合します
+    en: Joins with stations
 - name: snapshot_at
-  title: 取得の時刻
-  description: 事業者が空き台数を更新した時刻（UTC）
+  title:
+    ja: 取得の時刻
+    en: Time of retrieval
+  description:
+    ja: 事業者が空き台数を更新した時刻（UTC）
+    en: Time (UTC) at which the operator updated the number of available vehicles
 - name: last_reported
-  title: 最後に報告した時刻
+  title:
+    ja: 最後に報告した時刻
+    en: Time of last report
   description: UTC
 - name: is_installed
-  title: 設置されているか
+  title:
+    ja: 設置されているか
+    en: Whether installed
 - name: is_renting
-  title: 借りられるか
+  title:
+    ja: 借りられるか
+    en: Whether rental is available
 - name: is_returning
-  title: 返せるか
+  title:
+    ja: 返せるか
+    en: Whether it can be returned
 - name: num_bikes_available
-  title: 借りられる台数
+  title:
+    ja: 借りられる台数
+    en: Number of vehicles available for rental
 - name: num_bikes_disabled
-  title: 使えない台数
+  title:
+    ja: 使えない台数
+    en: Number of unavailable vehicles
 - name: num_docks_available
-  title: 返せる空きの数
+  title:
+    ja: 返せる空きの数
+    en: Number of open spaces for returns
 - name: num_docks_disabled
-  title: 使えない空きの数
+  title:
+    ja: 使えない空きの数
+    en: Number of unavailable docks
 - name: vehicle_types_available
-  title: 借りられる台数（車両の種類ごと）
+  title:
+    ja: 借りられる台数（車両の種類ごと）
+    en: Number of vehicles available for rental (by vehicle type)
   description: JSON
 - name: vehicle_docks_available
-  title: 返せる空き（車両の種類ごと）
+  title:
+    ja: 返せる空き（車両の種類ごと）
+    en: Open spaces for returns (by vehicle type)
   description: JSON
 - name: source_url
-  title: 出典の URL
-  description: システムの ODPT のデータカタログのページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: システムの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the system

@@ -16,26 +16,52 @@ spatial_coverage:
 - JP
 columns:
 - name: system_id
-  title: システム ID
-  description: systems と結合します
+  title:
+    ja: システム ID
+    en: System ID
+  description:
+    ja: systems と結合します
+    en: Joins with systems
 - name: vehicle_type_id
-  title: 車両の種類 ID
+  title:
+    ja: 車両の種類 ID
+    en: Vehicle type ID
 - name: name
-  title: 名前
+  title:
+    ja: 名前
+    en: Name
 - name: form_factor
-  title: 形
-  description: bicycle など
+  title:
+    ja: 形
+    en: Shape
+  description:
+    ja: bicycle など
+    en: bicycle, etc.
   dimension: categorical
 - name: propulsion_type
-  title: 動力
-  description: electric_assist など
+  title:
+    ja: 動力
+    en: Motive power
+  description:
+    ja: electric_assist など
+    en: electric_assist, etc.
   dimension: categorical
 - name: wheel_count
-  title: 車輪の数
+  title:
+    ja: 車輪の数
+    en: Number of wheels
 - name: max_range_meters
-  title: 満充電で走れる距離（m）
+  title:
+    ja: 満充電で走れる距離（m）
+    en: Range on a full charge (m)
 - name: max_permitted_speed
-  title: 最高速度（km/h）
+  title:
+    ja: 最高速度（km/h）
+    en: Maximum speed (km/h)
 - name: source_url
-  title: 出典の URL
-  description: システムの ODPT のデータカタログのページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: システムの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the system

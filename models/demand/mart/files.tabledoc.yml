@@ -22,48 +22,98 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
 - name: organization_name
-  title: 組織名
+  title:
+    ja: 組織名
+    en: Organization name
 - name: feed_id
-  title: フィード ID
-  description: gtfs.feeds の同じ feed_id の時刻表に当たります
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: gtfs.feeds の同じ feed_id の時刻表に当たります
+    en: Corresponds to the timetable with the same feed_id in gtfs.feeds
 - name: feed_name
-  title: フィード名
+  title:
+    ja: フィード名
+    en: Feed name
 - name: license
-  title: ライセンス
+  title:
+    ja: ライセンス
+    en: License
   description: CC BY 4.0
   dimension: categorical
 - name: license_url
-  title: ライセンスの URL
+  title:
+    ja: ライセンスの URL
+    en: License URL
 - name: resource_id
-  title: リソース ID
-  description: データカタログのリソースの ID
+  title:
+    ja: リソース ID
+    en: Resource ID
+  description:
+    ja: データカタログのリソースの ID
+    en: ID of the data catalog resource
 - name: resource_name
-  title: リソース名
+  title:
+    ja: リソース名
+    en: Resource name
 - name: resource_url
-  title: リソースの URL
-  description: ODPT のデータカタログのリソースのページ
+  title:
+    ja: リソースの URL
+    en: Resource URL
+  description:
+    ja: ODPT のデータカタログのリソースのページ
+    en: Resource page in the ODPT data catalog
 - name: credit_name
-  title: クレジットに書く提供者名
-  description: ODPT のデータカタログの「コンテンツ等の提供者名」
+  title:
+    ja: クレジットに書く提供者名
+    en: Provider name to write in credits
+  description:
+    ja: ODPT のデータカタログの「コンテンツ等の提供者名」
+    en: '"コンテンツ等の提供者名" (name of the provider of contents etc.) in the ODPT data catalog'
 - name: source_available_through
-  title: 配布の期限
-  description: 大会期間限定の配布の最終日（日本時間）。この日の翌日から取り込みません
+  title:
+    ja: 配布の期限
+    en: Distribution deadline
+  description:
+    ja: 大会期間限定の配布の最終日（日本時間）。この日の翌日から取り込みません
+    en: Last day of the distribution limited to the event period (Japan time). Not ingested from the day after this date
 - name: source_url
-  title: 掲載ページの URL
-  description: ODPT のデータカタログのページ
+  title:
+    ja: 掲載ページの URL
+    en: URL of the posting page
+  description:
+    ja: ODPT のデータカタログのページ
+    en: ODPT data catalog page
 - name: file_url
   title: URL
-  description: 取得した zip の URL
+  description:
+    ja: 取得した zip の URL
+    en: URL of the obtained zip
 - name: sha256
   title: SHA-256
-  description: zip の SHA-256。rides の source_sha256 に当たります
+  description:
+    ja: zip の SHA-256。rides の source_sha256 に当たります
+    en: SHA-256 of the zip. Corresponds to source_sha256 in rides
 - name: bytes
-  title: バイト数
+  title:
+    ja: バイト数
+    en: Number of bytes
 - name: media_type
-  title: メディアタイプ
+  title:
+    ja: メディアタイプ
+    en: Media type
 - name: retrieved_at
-  title: 取得日時
-  description: 取得した日時（UTC）
+  title:
+    ja: 取得日時
+    en: Retrieval date and time
+  description:
+    ja: 取得した日時（UTC）
+    en: Retrieval date and time (UTC)

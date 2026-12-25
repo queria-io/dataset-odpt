@@ -13,43 +13,93 @@ primary_key:
 - pathway_id
 columns:
 - name: organization_id
-  title: 組織 ID
+  title:
+    ja: 組織 ID
+    en: Organization ID
 - name: feed_id
-  title: フィード ID
-  description: organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: organization_id と組で feeds と結合します
+    en: Joins with feeds together with organization_id
 - name: pathway_id
-  title: 経路 ID
+  title:
+    ja: 経路 ID
+    en: Route ID
 - name: from_stop_id
-  title: 出発地点 ID
-  description: stops の stop_id
+  title:
+    ja: 出発地点 ID
+    en: Departure point ID
+  description:
+    ja: stops の stop_id
+    en: stop_id in stops
 - name: to_stop_id
-  title: 到着地点 ID
-  description: stops の stop_id
+  title:
+    ja: 到着地点 ID
+    en: Arrival point ID
+  description:
+    ja: stops の stop_id
+    en: stop_id in stops
 - name: pathway_mode
-  title: 移動設備の種類
-  description: 1 通路、2 階段、3 動く歩道、4 エスカレーター、5 エレベーター、6 改札、7 出場専用改札
+  title:
+    ja: 移動設備の種類
+    en: Type of mobility equipment
+  description:
+    ja: 1 通路、2 階段、3 動く歩道、4 エスカレーター、5 エレベーター、6 改札、7 出場専用改札
+    en: 1 walkway, 2 stairs, 3 moving walkway, 4 escalator, 5 elevator, 6 ticket gate, 7 exit-only ticket gate
 - name: is_bidirectional
-  title: 進行方向
-  description: 0 一方向、1 双方向
+  title:
+    ja: 進行方向
+    en: Direction of travel
+  description:
+    ja: 0 一方向、1 双方向
+    en: 0 one-way, 1 two-way
 - name: length
-  title: 経路の長さ（m）
+  title:
+    ja: 経路の長さ（m）
+    en: Route length (m)
 - name: traversal_time
-  title: 通過にかかる時間（秒）
+  title:
+    ja: 通過にかかる時間（秒）
+    en: Traversal time (seconds)
 - name: stair_count
-  title: 階段の段数
-  description: 出発地点から到着地点に向かって上りなら正、下りなら負
+  title:
+    ja: 階段の段数
+    en: Number of stair steps
+  description:
+    ja: 出発地点から到着地点に向かって上りなら正、下りなら負
+    en: Positive if uphill from the departure point to the arrival point, negative if downhill
 - name: max_slope
-  title: 最大勾配
-  description: 高さの変化を水平距離で割った比。上りなら正、下りなら負
+  title:
+    ja: 最大勾配
+    en: Maximum gradient
+  description:
+    ja: 高さの変化を水平距離で割った比。上りなら正、下りなら負
+    en: Ratio of the change in height divided by the horizontal distance. Positive uphill, negative downhill
 - name: min_width
-  title: 最小幅（m）
+  title:
+    ja: 最小幅（m）
+    en: Minimum width (m)
 - name: signposted_as
-  title: 順方向の案内表示
+  title:
+    ja: 順方向の案内表示
+    en: Forward-direction guidance signs
 - name: reversed_signposted_as
-  title: 逆方向の案内表示
+  title:
+    ja: 逆方向の案内表示
+    en: Signage in the reverse direction
 - name: source_url
-  title: 出典の URL
-  description: フィードの ODPT カタログページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT カタログページ
+    en: ODPT catalog page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: ZIP の SHA-256。feeds の sha256 に対応します
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: ZIP の SHA-256。feeds の sha256 に対応します
+    en: SHA-256 of the ZIP. Corresponds to sha256 of feeds
