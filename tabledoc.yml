@@ -60,11 +60,19 @@ spatial_coverage: [JP]
 update_frequency: daily
 schemas:
   - name: gtfs
-    title: 時刻表（GTFS-JP・GTFS-Flex）
+    title:
+      ja: 時刻表（GTFS-JP・GTFS-Flex）
+      en: Timetables (GTFS-JP and GTFS-Flex)
   - name: pathways
-    title: 都営地下鉄の構内経路付き時刻表
+    title:
+      ja: 都営地下鉄の構内経路付き時刻表
+      en: Toei Subway timetables with station pathways
   - name: demand
-    title: デマンド交通の利用実績
+    title:
+      ja: デマンド交通の利用実績
+      en: Demand-responsive transport ridership
   - name: gbfs
-    title: シェアサイクル
+    title:
+      ja: シェアサイクル
+      en: Bike sharing
 synonyms: [ODPT, GTFS, GTFS-JP, GTFS-Flex, GBFS, 時刻表, 都営地下鉄, 都バス, 公共交通, デマンド交通, オンデマンド交通, シェアサイクル]
