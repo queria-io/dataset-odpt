@@ -22,43 +22,89 @@ spatial_coverage:
 - JP
 columns:
 - name: system_id
-  title: システム ID
-  description: systems と結合します
+  title:
+    ja: システム ID
+    en: System ID
+  description:
+    ja: systems と結合します
+    en: Joins with systems
 - name: station_id
-  title: ポート ID
-  description: システムの中の ID
+  title:
+    ja: ポート ID
+    en: Port ID
+  description:
+    ja: システムの中の ID
+    en: ID within the system
 - name: name
-  title: 名前
+  title:
+    ja: 名前
+    en: Name
 - name: short_name
-  title: 短い名前
+  title:
+    ja: 短い名前
+    en: Short name
 - name: lat
-  title: 緯度
+  title:
+    ja: 緯度
+    en: Latitude
 - name: lon
-  title: 経度
+  title:
+    ja: 経度
+    en: Longitude
 - name: address
-  title: 住所
+  title:
+    ja: 住所
+    en: Address
 - name: region_id
-  title: 地域 ID
-  description: ドコモ・バイクシェアのエリアの ID
+  title:
+    ja: 地域 ID
+    en: Area ID
+  description:
+    ja: ドコモ・バイクシェアのエリアの ID
+    en: ID of the Docomo Bike Share area
 - name: capacity
-  title: 収容台数
+  title:
+    ja: 収容台数
+    en: Capacity (number of vehicles)
 - name: is_charging_station
-  title: 充電できるか
+  title:
+    ja: 充電できるか
+    en: Whether charging is available
 - name: parking_type
-  title: 駐輪の種類
-  description: ハローサイクリングだけ。street_parking など
+  title:
+    ja: 駐輪の種類
+    en: Bicycle parking type
+  description:
+    ja: ハローサイクリングだけ。street_parking など
+    en: HELLO CYCLING only. street_parking, etc.
   dimension: categorical
 - name: contact_phone
-  title: 問い合わせの電話番号
+  title:
+    ja: 問い合わせの電話番号
+    en: Telephone number for inquiries
 - name: rental_uri_web
-  title: 借りる Web ページの URL
+  title:
+    ja: 借りる Web ページの URL
+    en: Web page URL for rental
 - name: rental_uri_ios
-  title: 借りる iOS アプリの URI
+  title:
+    ja: 借りる iOS アプリの URI
+    en: iOS app URI for rental
 - name: rental_uri_android
-  title: 借りる Android アプリの URI
+  title:
+    ja: 借りる Android アプリの URI
+    en: Android app URI for rental
 - name: geometry
-  title: 位置
-  description: ポートの POINT。緯度・経度が範囲外なら NULL
+  title:
+    ja: 位置
+    en: Position
+  description:
+    ja: ポートの POINT。緯度・経度が範囲外なら NULL
+    en: POINT of the port. NULL if latitude or longitude is out of range
 - name: source_url
-  title: 出典の URL
-  description: システムの ODPT のデータカタログのページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: システムの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the system

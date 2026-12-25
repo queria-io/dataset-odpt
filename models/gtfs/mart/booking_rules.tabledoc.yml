@@ -25,53 +25,115 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
 - name: feed_id
-  title: フィード ID
-  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+    en: Feed ID (dataset name in the ODPT data catalog). Joins with feeds in combination with organization_id
 - name: booking_rule_id
-  title: 予約の決まり ID
+  title:
+    ja: 予約の決まり ID
+    en: Booking rule ID
 - name: booking_type
-  title: 予約の種類
-  description: 0 予約なし、1 当日の事前予約、2 前日までの予約
+  title:
+    ja: 予約の種類
+    en: Booking type
+  description:
+    ja: 0 予約なし、1 当日の事前予約、2 前日までの予約
+    en: 0 no reservation, 1 same-day advance reservation, 2 reservation by the previous day
   dimension: categorical
 - name: prior_notice_duration_min
-  title: 予約の期限（分前）
-  description: 乗る何分前までに予約するか
+  title:
+    ja: 予約の期限（分前）
+    en: Booking deadline (minutes before)
+  description:
+    ja: 乗る何分前までに予約するか
+    en: How many minutes before boarding reservations must be made
 - name: prior_notice_duration_max
-  title: 予約の最長（分前）
-  description: 乗る何分前から予約を受けるか
+  title:
+    ja: 予約の最長（分前）
+    en: Maximum booking advance (minutes before)
+  description:
+    ja: 乗る何分前から予約を受けるか
+    en: How many minutes before boarding reservations start to be accepted
 - name: prior_notice_last_day
-  title: 予約の期限（日前）
-  description: 乗る何日前までに予約するか
+  title:
+    ja: 予約の期限（日前）
+    en: Booking deadline (days before)
+  description:
+    ja: 乗る何日前までに予約するか
+    en: How many days before boarding reservations must be made
 - name: prior_notice_last_time
-  title: 予約の期限（時刻）
-  description: prior_notice_last_day の日の何時までか。H:MM:SS
+  title:
+    ja: 予約の期限（時刻）
+    en: Booking deadline (time)
+  description:
+    ja: prior_notice_last_day の日の何時までか。H:MM:SS
+    en: Until what time on the day of prior_notice_last_day. H:MM:SS
 - name: prior_notice_start_day
-  title: 予約の開始（日前）
-  description: 乗る何日前から予約を受けるか
+  title:
+    ja: 予約の開始（日前）
+    en: Booking opening (days before)
+  description:
+    ja: 乗る何日前から予約を受けるか
+    en: How many days before boarding reservations start to be accepted
 - name: prior_notice_start_time
-  title: 予約の開始（時刻）
-  description: prior_notice_start_day の日の何時からか。H:MM:SS
+  title:
+    ja: 予約の開始（時刻）
+    en: Booking opening (time)
+  description:
+    ja: prior_notice_start_day の日の何時からか。H:MM:SS
+    en: From what time on the day of prior_notice_start_day. H:MM:SS
 - name: prior_notice_service_id
-  title: 予約の期限の運行区分 ID
-  description: calendar の service_id。この運行区分の日数で期限を数える
+  title:
+    ja: 予約の期限の運行区分 ID
+    en: Service day ID for booking deadline
+  description:
+    ja: calendar の service_id。この運行区分の日数で期限を数える
+    en: service_id of calendar. The deadline is counted in days of this service pattern
 - name: message
-  title: 予約の案内
+  title:
+    ja: 予約の案内
+    en: Booking guidance
 - name: pickup_message
-  title: 乗車の予約の案内
+  title:
+    ja: 乗車の予約の案内
+    en: Boarding booking guidance
 - name: drop_off_message
-  title: 降車の予約の案内
+  title:
+    ja: 降車の予約の案内
+    en: Alighting booking information
 - name: phone_number
-  title: 予約の電話番号
+  title:
+    ja: 予約の電話番号
+    en: Booking phone number
 - name: info_url
-  title: 予約の案内の URL
+  title:
+    ja: 予約の案内の URL
+    en: Booking guidance URL
 - name: booking_url
-  title: 予約の URL
+  title:
+    ja: 予約の URL
+    en: Booking URL
 - name: source_url
-  title: 出典の URL
-  description: フィードの ODPT のデータカタログのページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: 取得した zip の SHA-256。feeds の sha256 に当たります
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した zip の SHA-256。feeds の sha256 に当たります
+    en: SHA-256 of the obtained zip. Corresponds to sha256 in feeds

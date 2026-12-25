@@ -23,45 +23,91 @@ spatial_coverage:
 - JP
 columns:
 - name: system_id
-  title: システム ID
-  description: ODPT の gbfs.json の URL にあるシステムの名前（docomo-cycle・docomo-cycle-tokyo・hellocycling）
+  title:
+    ja: システム ID
+    en: System ID
+  description:
+    ja: ODPT の gbfs.json の URL にあるシステムの名前（docomo-cycle・docomo-cycle-tokyo・hellocycling）
+    en: System name in the URL of ODPT's gbfs.json (docomo-cycle, docomo-cycle-tokyo, hellocycling)
 - name: organization_id
-  title: 組織 ID
-  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
 - name: organization_name
-  title: 組織名
+  title:
+    ja: 組織名
+    en: Organization name
 - name: name
-  title: システム名
+  title:
+    ja: システム名
+    en: System name
 - name: short_name
-  title: システムの短い名前
+  title:
+    ja: システムの短い名前
+    en: Short system name
 - name: operator
-  title: 運営者
+  title:
+    ja: 運営者
+    en: Operator
 - name: url
-  title: システムの URL
+  title:
+    ja: システムの URL
+    en: System URL
 - name: language
-  title: 言語
+  title:
+    ja: 言語
+    en: Language
 - name: timezone
-  title: タイムゾーン
+  title:
+    ja: タイムゾーン
+    en: Time zone
 - name: license
-  title: ライセンス
+  title:
+    ja: ライセンス
+    en: License
   description: CC BY 4.0
   dimension: categorical
 - name: license_url
-  title: ライセンスの URL
-  description: 事業者が system_information に書いた URL
+  title:
+    ja: ライセンスの URL
+    en: License URL
+  description:
+    ja: 事業者が system_information に書いた URL
+    en: URL that the operator wrote in system_information
 - name: credit
-  title: クレジットに書く提供者名
-  description: ODPT のデータカタログの「コンテンツ等の提供者名」
+  title:
+    ja: クレジットに書く提供者名
+    en: Provider name to write in credits
+  description:
+    ja: ODPT のデータカタログの「コンテンツ等の提供者名」
+    en: '"コンテンツ等の提供者名" (name of the provider of contents etc.) in the ODPT data catalog'
 - name: terms_url
-  title: 利用規約の URL
+  title:
+    ja: 利用規約の URL
+    en: Terms of use URL
 - name: gbfs_version
-  title: GBFS のバージョン
+  title:
+    ja: GBFS のバージョン
+    en: GBFS version
 - name: source_url
-  title: 掲載ページの URL
-  description: ODPT のデータカタログのページ
+  title:
+    ja: 掲載ページの URL
+    en: URL of the posting page
+  description:
+    ja: ODPT のデータカタログのページ
+    en: ODPT data catalog page
 - name: file_url
   title: URL
-  description: gbfs.json の URL
+  description:
+    ja: gbfs.json の URL
+    en: URL of gbfs.json
 - name: retrieved_at
-  title: 取得日時
-  description: 取得した日時（UTC）
+  title:
+    ja: 取得日時
+    en: Retrieval date and time
+  description:
+    ja: 取得した日時（UTC）
+    en: Retrieval date and time (UTC)

@@ -23,56 +23,118 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
 - name: feed_id
-  title: フィード ID
-  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+    en: Feed ID (dataset name in the ODPT data catalog). Joins with feeds in combination with organization_id
 - name: stop_id
-  title: 停留所・標柱 ID
-  description: フィードの中の ID
+  title:
+    ja: 停留所・標柱 ID
+    en: Stop or pole ID
+  description:
+    ja: フィードの中の ID
+    en: ID within the feed
 - name: stop_code
-  title: 停留所・標柱番号
+  title:
+    ja: 停留所・標柱番号
+    en: Stop or pole number
 - name: stop_name
-  title: 名前
+  title:
+    ja: 名前
+    en: Name
 - name: stop_desc
-  title: 説明
+  title:
+    ja: 説明
+    en: Description
 - name: stop_lat
-  title: 緯度
+  title:
+    ja: 緯度
+    en: Latitude
 - name: stop_lon
-  title: 経度
+  title:
+    ja: 経度
+    en: Longitude
 - name: zone_id
-  title: 運賃エリア ID
-  description: fare_rules の origin_id・destination_id に当たる
+  title:
+    ja: 運賃エリア ID
+    en: Fare area ID
+  description:
+    ja: fare_rules の origin_id・destination_id に当たる
+    en: Corresponds to origin_id and destination_id of fare_rules
 - name: stop_url
   title: URL
 - name: location_type
-  title: 種類
-  description: 0 のりば、1 駅、2 出入口、3 通路上の地点、4 乗車エリア
+  title:
+    ja: 種類
+    en: Kind
+  description:
+    ja: 0 のりば、1 駅、2 出入口、3 通路上の地点、4 乗車エリア
+    en: 0 platform, 1 station, 2 entrance/exit, 3 point on a pathway, 4 boarding area
   dimension: categorical
 - name: parent_station
-  title: 親の停留所 ID
-  description: 地点が属する駅またはのりばの stop_id
+  title:
+    ja: 親の停留所 ID
+    en: Parent stop ID
+  description:
+    ja: 地点が属する駅またはのりばの stop_id
+    en: stop_id of the station or boarding area the point belongs to
 - name: stop_timezone
-  title: タイムゾーン
+  title:
+    ja: タイムゾーン
+    en: Time zone
 - name: wheelchair_boarding
-  title: 車いすでの乗車
-  description: 0 不明、1 可、2 不可
+  title:
+    ja: 車いすでの乗車
+    en: Boarding in a wheelchair
+  description:
+    ja: 0 不明、1 可、2 不可
+    en: 0 unknown, 1 allowed, 2 not allowed
   dimension: categorical
 - name: platform_code
-  title: のりば番号
+  title:
+    ja: のりば番号
+    en: Platform number
 - name: tts_stop_name
-  title: 名前の読み上げ用テキスト
-  description: データ提供者が指定した読み上げ用の停留所名
+  title:
+    ja: 名前の読み上げ用テキスト
+    en: Text-to-speech text for the name
+  description:
+    ja: データ提供者が指定した読み上げ用の停留所名
+    en: Stop name for text-to-speech specified by the data provider
 - name: level_id
-  title: 階層 ID
-  description: organization_id と feed_id を含めて levels と結合できます
+  title:
+    ja: 階層 ID
+    en: Level ID
+  description:
+    ja: organization_id と feed_id を含めて levels と結合できます
+    en: Can be joined with levels, including organization_id and feed_id
 - name: geometry
-  title: 位置
-  description: 地点の POINT。緯度・経度が範囲外なら NULL
+  title:
+    ja: 位置
+    en: Position
+  description:
+    ja: 地点の POINT。緯度・経度が範囲外なら NULL
+    en: POINT of the location. NULL if latitude or longitude is out of range
 - name: source_url
-  title: 出典の URL
-  description: フィードの ODPT のデータカタログのページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: 取得した zip の SHA-256。feeds の sha256 に当たります
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した zip の SHA-256。feeds の sha256 に当たります
+    en: SHA-256 of the obtained zip. Corresponds to sha256 in feeds

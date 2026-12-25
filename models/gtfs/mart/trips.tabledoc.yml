@@ -21,54 +21,116 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
 - name: feed_id
-  title: フィード ID
-  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+    en: Feed ID (dataset name in the ODPT data catalog). Joins with feeds in combination with organization_id
 - name: route_id
-  title: 路線 ID
+  title:
+    ja: 路線 ID
+    en: Route ID
 - name: service_id
-  title: 運行区分 ID
-  description: calendar・calendar_dates と結合します
+  title:
+    ja: 運行区分 ID
+    en: Service category ID
+  description:
+    ja: calendar・calendar_dates と結合します
+    en: Joins with calendar and calendar_dates
 - name: trip_id
-  title: 便 ID
-  description: フィードの中の ID
+  title:
+    ja: 便 ID
+    en: Trip ID
+  description:
+    ja: フィードの中の ID
+    en: ID within the feed
 - name: trip_headsign
-  title: 行き先
+  title:
+    ja: 行き先
+    en: Headed to
 - name: trip_short_name
-  title: 便名
+  title:
+    ja: 便名
+    en: Service name
 - name: direction_id
-  title: 方向
-  description: 0 か 1。上りと下りの区別
+  title:
+    ja: 方向
+    en: Direction
+  description:
+    ja: 0 か 1。上りと下りの区別
+    en: 0 or 1. Distinguishes inbound and outbound
   dimension: categorical
 - name: block_id
-  title: ブロック ID
-  description: 同じ車両で続けて走る便に同じ値
+  title:
+    ja: ブロック ID
+    en: Block ID
+  description:
+    ja: 同じ車両で続けて走る便に同じ値
+    en: Same value for trips run consecutively by the same vehicle
 - name: shape_id
-  title: 経路の形の ID
-  description: shapes と結合します
+  title:
+    ja: 経路の形の ID
+    en: Route shape ID
+  description:
+    ja: shapes と結合します
+    en: Joins with shapes
 - name: wheelchair_accessible
-  title: 車いす
-  description: 0 不明、1 可、2 不可
+  title:
+    ja: 車いす
+    en: Wheelchair
+  description:
+    ja: 0 不明、1 可、2 不可
+    en: 0 unknown, 1 allowed, 2 not allowed
   dimension: categorical
 - name: bikes_allowed
-  title: 自転車
-  description: 0 不明、1 可、2 不可
+  title:
+    ja: 自転車
+    en: Bicycle
+  description:
+    ja: 0 不明、1 可、2 不可
+    en: 0 unknown, 1 allowed, 2 not allowed
   dimension: categorical
 - name: jp_trip_desc
-  title: 便の説明
-  description: GTFS-JP の便の補足
+  title:
+    ja: 便の説明
+    en: Trip description
+  description:
+    ja: GTFS-JP の便の補足
+    en: Supplement to GTFS-JP trips
 - name: jp_trip_desc_symbol
-  title: 便の記号
-  description: 時刻表に付ける記号
+  title:
+    ja: 便の記号
+    en: Trip symbol
+  description:
+    ja: 時刻表に付ける記号
+    en: Symbol attached to the timetable
 - name: jp_office_id
-  title: 営業所 ID
+  title:
+    ja: 営業所 ID
+    en: Business office ID
 - name: jp_pattern_id
-  title: 停車パターン ID
+  title:
+    ja: 停車パターン ID
+    en: Stop pattern ID
 - name: source_url
-  title: 出典の URL
-  description: フィードの ODPT のデータカタログのページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: 取得した zip の SHA-256。feeds の sha256 に当たります
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した zip の SHA-256。feeds の sha256 に当たります
+    en: SHA-256 of the obtained zip. Corresponds to sha256 in feeds

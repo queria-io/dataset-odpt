@@ -24,67 +24,143 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
 - name: organization_name
-  title: 組織名
+  title:
+    ja: 組織名
+    en: Organization name
 - name: feed_id
-  title: フィード ID
-  description: ODPT のデータカタログのデータセット名。バージョンの日付の無いファイルが複数あるときは / の後にファイル名
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: ODPT のデータカタログのデータセット名。バージョンの日付の無いファイルが複数あるときは / の後にファイル名
+    en: Dataset name in the ODPT data catalog. When there are multiple files without a version date, the file name after /
 - name: feed_name
-  title: フィード名
+  title:
+    ja: フィード名
+    en: Feed name
 - name: format
-  title: 形式
-  description: GTFS-JP（路線バスなどの時刻表）か GTFS-Flex（デマンド交通の時刻表）
+  title:
+    ja: 形式
+    en: Format
+  description:
+    ja: GTFS-JP（路線バスなどの時刻表）か GTFS-Flex（デマンド交通の時刻表）
+    en: GTFS-JP (timetables of route buses etc.) or GTFS-Flex (timetables of demand-responsive transport)
   dimension: categorical
 - name: license
-  title: ライセンス
-  description: CC BY 4.0 か CC0 1.0
+  title:
+    ja: ライセンス
+    en: License
+  description:
+    ja: CC BY 4.0 か CC0 1.0
+    en: CC BY 4.0 or CC0 1.0
   dimension: categorical
 - name: license_url
-  title: ライセンスの URL
+  title:
+    ja: ライセンスの URL
+    en: License URL
 - name: resource_id
-  title: リソース ID
-  description: データカタログのリソースの ID。バージョンごとに変わります
+  title:
+    ja: リソース ID
+    en: Resource ID
+  description:
+    ja: データカタログのリソースの ID。バージョンごとに変わります
+    en: ID of the data catalog resource. Changes with each version
 - name: resource_name
-  title: リソース名
+  title:
+    ja: リソース名
+    en: Resource name
 - name: issued_date
-  title: バージョンの日付
-  description: ファイルの URL の date。日付の付かないファイルは NULL
+  title:
+    ja: バージョンの日付
+    en: Version date
+  description:
+    ja: ファイルの URL の date。日付の付かないファイルは NULL
+    en: date in the file URL. NULL for files without a date
 - name: publisher_name
-  title: 作成者
-  description: feed_info.txt の feed_publisher_name
+  title:
+    ja: 作成者
+    en: Creator
+  description:
+    ja: feed_info.txt の feed_publisher_name
+    en: feed_publisher_name of feed_info.txt
 - name: feed_version
-  title: フィードのバージョン
-  description: feed_info.txt の feed_version
+  title:
+    ja: フィードのバージョン
+    en: Feed version
+  description:
+    ja: feed_info.txt の feed_version
+    en: feed_version of feed_info.txt
 - name: feed_start_date
-  title: データの開始日
-  description: feed_info.txt の feed_start_date
+  title:
+    ja: データの開始日
+    en: Data start date
+  description:
+    ja: feed_info.txt の feed_start_date
+    en: feed_start_date of feed_info.txt
 - name: feed_end_date
-  title: データの終了日
-  description: feed_info.txt の feed_end_date
+  title:
+    ja: データの終了日
+    en: Data end date
+  description:
+    ja: feed_info.txt の feed_end_date
+    en: feed_end_date of feed_info.txt
 - name: source_url
-  title: 掲載ページの URL
-  description: フィードの ODPT のデータカタログのページ
+  title:
+    ja: 掲載ページの URL
+    en: URL of the posting page
+  description:
+    ja: フィードの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the feed
 - name: file_url
   title: URL
-  description: 取得した zip の URL
+  description:
+    ja: 取得した zip の URL
+    en: URL of the obtained zip
 - name: sha256
   title: SHA-256
-  description: zip の SHA-256。ほかのテーブルの source_sha256 に当たります
+  description:
+    ja: zip の SHA-256。ほかのテーブルの source_sha256 に当たります
+    en: SHA-256 of the zip. Corresponds to source_sha256 in other tables
 - name: bytes
-  title: バイト数
+  title:
+    ja: バイト数
+    en: Number of bytes
 - name: media_type
-  title: メディアタイプ
+  title:
+    ja: メディアタイプ
+    en: Media type
 - name: retrieved_at
-  title: 取得日時
-  description: 取得した日時（UTC）
+  title:
+    ja: 取得日時
+    en: Retrieval date and time
+  description:
+    ja: 取得した日時（UTC）
+    en: Retrieval date and time (UTC)
 - name: resource_url
-  title: 個別リソースの URL
-  description: 取得時に確認した元データのリソースページ
+  title:
+    ja: 個別リソースの URL
+    en: Individual resource URL
+  description:
+    ja: 取得時に確認した元データのリソースページ
+    en: Resource page of the source data checked at retrieval
 - name: credit_name
-  title: クレジットに記載する提供者名
-  description: 配布ページ指定の提供者名。指定がない場合はカタログの組織名
+  title:
+    ja: クレジットに記載する提供者名
+    en: Provider name to state in credits
+  description:
+    ja: 配布ページ指定の提供者名。指定がない場合はカタログの組織名
+    en: Provider name specified on the distribution page. If not specified, the organization name in the catalog
 - name: source_available_through
-  title: 配布元の公開終了予定日
-  description: 大会期間限定リソースの配布元での公開終了予定日。再配布許諾や運行予定の終了日とは異なります
+  title:
+    ja: 配布元の公開終了予定日
+    en: Planned end date of publication by distributor
+  description:
+    ja: 大会期間限定リソースの配布元での公開終了予定日。再配布許諾や運行予定の終了日とは異なります
+    en: Scheduled end date of publication at the distributor for event-period-limited resources. Differs from the end date of redistribution permission or of the operation schedule

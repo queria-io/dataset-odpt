@@ -13,26 +13,56 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
 - name: feed_id
-  title: フィード ID
-  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+    en: Feed ID (dataset name in the ODPT data catalog). Joins with feeds in combination with organization_id
 - name: fare_id
-  title: 運賃 ID
+  title:
+    ja: 運賃 ID
+    en: Fare ID
 - name: route_id
-  title: 路線 ID
+  title:
+    ja: 路線 ID
+    en: Route ID
 - name: origin_id
-  title: 乗車の運賃エリア
-  description: stops の zone_id
+  title:
+    ja: 乗車の運賃エリア
+    en: Boarding fare area
+  description:
+    ja: stops の zone_id
+    en: zone_id in stops
 - name: destination_id
-  title: 降車の運賃エリア
-  description: stops の zone_id
+  title:
+    ja: 降車の運賃エリア
+    en: Alighting fare area
+  description:
+    ja: stops の zone_id
+    en: zone_id in stops
 - name: contains_id
-  title: 通過する運賃エリア
+  title:
+    ja: 通過する運賃エリア
+    en: Fare areas passed through
 - name: source_url
-  title: 出典の URL
-  description: フィードの ODPT のデータカタログのページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: 取得した zip の SHA-256。feeds の sha256 に当たります
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した zip の SHA-256。feeds の sha256 に当たります
+    en: SHA-256 of the obtained zip. Corresponds to sha256 in feeds

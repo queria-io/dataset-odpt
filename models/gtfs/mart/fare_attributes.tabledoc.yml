@@ -21,34 +21,72 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
 - name: feed_id
-  title: フィード ID
-  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+    en: Feed ID (dataset name in the ODPT data catalog). Joins with feeds in combination with organization_id
 - name: fare_id
-  title: 運賃 ID
+  title:
+    ja: 運賃 ID
+    en: Fare ID
 - name: agency_id
-  title: 事業者 ID
+  title:
+    ja: 事業者 ID
+    en: Operator ID
 - name: price
-  title: 金額
+  title:
+    ja: 金額
+    en: Amount
 - name: currency_type
-  title: 通貨
-  description: JPY など
+  title:
+    ja: 通貨
+    en: Currency
+  description:
+    ja: JPY など
+    en: JPY, etc.
   dimension: categorical
 - name: payment_method
-  title: 支払いの時点
-  description: 0 乗車後、1 乗車前
+  title:
+    ja: 支払いの時点
+    en: Time of payment
+  description:
+    ja: 0 乗車後、1 乗車前
+    en: 0 after boarding, 1 before boarding
   dimension: categorical
 - name: transfers
-  title: 乗り継ぎ回数
-  description: NULL は無制限
+  title:
+    ja: 乗り継ぎ回数
+    en: Number of transfers
+  description:
+    ja: NULL は無制限
+    en: NULL means unlimited
 - name: transfer_duration
-  title: 乗り継ぎの有効時間
-  description: 秒
+  title:
+    ja: 乗り継ぎの有効時間
+    en: Transfer validity time
+  description:
+    ja: 秒
+    en: Seconds
 - name: source_url
-  title: 出典の URL
-  description: フィードの ODPT のデータカタログのページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: 取得した zip の SHA-256。feeds の sha256 に当たります
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した zip の SHA-256。feeds の sha256 に当たります
+    en: SHA-256 of the obtained zip. Corresponds to sha256 in feeds

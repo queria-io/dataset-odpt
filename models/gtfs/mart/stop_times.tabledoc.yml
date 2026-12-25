@@ -28,84 +28,182 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
 - name: feed_id
-  title: フィード ID
-  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+    en: Feed ID (dataset name in the ODPT data catalog). Joins with feeds in combination with organization_id
 - name: trip_id
-  title: 便 ID
+  title:
+    ja: 便 ID
+    en: Trip ID
 - name: stop_sequence
-  title: 停車の順番
-  description: 便の中で増えていく番号。連番とは限らない
+  title:
+    ja: 停車の順番
+    en: Stop sequence
+  description:
+    ja: 便の中で増えていく番号。連番とは限らない
+    en: Number that increases within a trip. Not necessarily consecutive
 - name: stop_id
-  title: 標柱 ID
-  description: stops と結合します。GTFS-Flex の停車は空で、代わりに location_group_id を持ちます
+  title:
+    ja: 標柱 ID
+    en: Marker post ID
+  description:
+    ja: stops と結合します。GTFS-Flex の停車は空で、代わりに location_group_id を持ちます
+    en: Joins with stops. Empty for GTFS-Flex stop times, which have location_group_id instead
 - name: arrival_time
-  title: 到着時刻
+  title:
+    ja: 到着時刻
+    en: Arrival time
   description: H:MM:SS
 - name: departure_time
-  title: 出発時刻
+  title:
+    ja: 出発時刻
+    en: Departure time
   description: H:MM:SS
 - name: arrival_seconds
-  title: 到着時刻（秒）
-  description: 運行日の 0 時からの秒
+  title:
+    ja: 到着時刻（秒）
+    en: Arrival time (seconds)
+  description:
+    ja: 運行日の 0 時からの秒
+    en: Seconds from 00:00 of the service day
 - name: departure_seconds
-  title: 出発時刻（秒）
-  description: 運行日の 0 時からの秒
+  title:
+    ja: 出発時刻（秒）
+    en: Departure time (seconds)
+  description:
+    ja: 運行日の 0 時からの秒
+    en: Seconds from 00:00 of the service day
 - name: stop_headsign
-  title: この停車での行き先
+  title:
+    ja: この停車での行き先
+    en: Destination at this stop
 - name: pickup_type
-  title: 乗車
-  description: 0 可、1 不可、2 電話予約、3 運転手に申し出
+  title:
+    ja: 乗車
+    en: Boarding
+  description:
+    ja: 0 可、1 不可、2 電話予約、3 運転手に申し出
+    en: 0 allowed, 1 not allowed, 2 phone reservation, 3 request to the driver
   dimension: categorical
 - name: drop_off_type
-  title: 降車
-  description: 0 可、1 不可、2 電話予約、3 運転手に申し出
+  title:
+    ja: 降車
+    en: Alighting
+  description:
+    ja: 0 可、1 不可、2 電話予約、3 運転手に申し出
+    en: 0 allowed, 1 not allowed, 2 phone reservation, 3 request to the driver
   dimension: categorical
 - name: shape_dist_traveled
-  title: 経路上の距離
-  description: shapes と同じ単位
+  title:
+    ja: 経路上の距離
+    en: Distance along the route
+  description:
+    ja: shapes と同じ単位
+    en: Same unit as shapes
 - name: timepoint
-  title: 時刻の精度
-  description: 1 正確、0 おおよそ
+  title:
+    ja: 時刻の精度
+    en: Time precision
+  description:
+    ja: 1 正確、0 おおよそ
+    en: 1 exact, 0 approximate
   dimension: categorical
 - name: location_group_id
-  title: 乗降できる場所のまとまりの ID
-  description: GTFS-Flex の停車で、乗り降りできる標柱のまとまり。location_group_stops と結合します
+  title:
+    ja: 乗降できる場所のまとまりの ID
+    en: ID of group of places where boarding and alighting is allowed
+  description:
+    ja: GTFS-Flex の停車で、乗り降りできる標柱のまとまり。location_group_stops と結合します
+    en: Group of poles where boarding and alighting is possible at a GTFS-Flex stop time. Join with location_group_stops
 - name: location_id
-  title: 乗降できる区域の ID
-  description: GTFS-Flex の locations.geojson の区域の ID。この表のフィードにはまだありません
+  title:
+    ja: 乗降できる区域の ID
+    en: ID of area where boarding and alighting is allowed
+  description:
+    ja: GTFS-Flex の locations.geojson の区域の ID。この表のフィードにはまだありません
+    en: ID of the area in GTFS-Flex locations.geojson. Not yet present in the feeds of this table
 - name: start_pickup_drop_off_window
-  title: 乗降できる時間帯の開始
-  description: GTFS-Flex の停車で、乗り降りできる最初の時刻。H:MM:SS
+  title:
+    ja: 乗降できる時間帯の開始
+    en: Start of boarding/alighting time window
+  description:
+    ja: GTFS-Flex の停車で、乗り降りできる最初の時刻。H:MM:SS
+    en: Earliest time boarding and alighting is possible at a GTFS-Flex stop time. H:MM:SS
 - name: end_pickup_drop_off_window
-  title: 乗降できる時間帯の終了
-  description: GTFS-Flex の停車で、乗り降りできる最後の時刻。H:MM:SS
+  title:
+    ja: 乗降できる時間帯の終了
+    en: End of boarding/alighting time window
+  description:
+    ja: GTFS-Flex の停車で、乗り降りできる最後の時刻。H:MM:SS
+    en: Latest time boarding and alighting is possible at a GTFS-Flex stop time. H:MM:SS
 - name: start_pickup_drop_off_window_seconds
-  title: 乗降できる時間帯の開始（秒）
-  description: 運行日の 0 時からの秒
+  title:
+    ja: 乗降できる時間帯の開始（秒）
+    en: Start of boarding/alighting time window (seconds)
+  description:
+    ja: 運行日の 0 時からの秒
+    en: Seconds from 00:00 of the service day
 - name: end_pickup_drop_off_window_seconds
-  title: 乗降できる時間帯の終了（秒）
-  description: 運行日の 0 時からの秒
+  title:
+    ja: 乗降できる時間帯の終了（秒）
+    en: End of boarding/alighting time window (seconds)
+  description:
+    ja: 運行日の 0 時からの秒
+    en: Seconds from 00:00 of the service day
 - name: pickup_booking_rule_id
-  title: 乗車の予約の決まり ID
-  description: booking_rules と結合します
+  title:
+    ja: 乗車の予約の決まり ID
+    en: Boarding booking rule ID
+  description:
+    ja: booking_rules と結合します
+    en: Joins with booking_rules
 - name: drop_off_booking_rule_id
-  title: 降車の予約の決まり ID
-  description: booking_rules と結合します
+  title:
+    ja: 降車の予約の決まり ID
+    en: Alighting booking rule ID
+  description:
+    ja: booking_rules と結合します
+    en: Joins with booking_rules
 - name: mean_duration_factor
-  title: 所要時間の係数（平均）
-  description: GTFS-Flex の区域内の移動時間の見積もり。平均の所要時間の係数
+  title:
+    ja: 所要時間の係数（平均）
+    en: Travel time coefficient (average)
+  description:
+    ja: GTFS-Flex の区域内の移動時間の見積もり。平均の所要時間の係数
+    en: Estimate of travel time within a GTFS-Flex area. Coefficient of the mean duration
 - name: mean_duration_offset
-  title: 所要時間の加算（平均、分）
+  title:
+    ja: 所要時間の加算（平均、分）
+    en: Travel time addition (average, minutes)
 - name: safe_duration_factor
-  title: 所要時間の係数（余裕を見た値）
+  title:
+    ja: 所要時間の係数（余裕を見た値）
+    en: Travel time coefficient (value with margin)
 - name: safe_duration_offset
-  title: 所要時間の加算（余裕を見た値、分）
+  title:
+    ja: 所要時間の加算（余裕を見た値、分）
+    en: Travel time addition (value with margin, minutes)
 - name: source_url
-  title: 出典の URL
-  description: フィードの ODPT のデータカタログのページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: 取得した zip の SHA-256。feeds の sha256 に当たります
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した zip の SHA-256。feeds の sha256 に当たります
+    en: SHA-256 of the obtained zip. Corresponds to sha256 in feeds

@@ -23,37 +23,79 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを提供した組織の ID（ODPT のデータカタログの組織）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
 - name: feed_id
-  title: フィード ID
-  description: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+    en: Feed ID (dataset name in the ODPT data catalog). Joins with feeds in combination with organization_id
 - name: route_id
-  title: 路線 ID
-  description: gtfs.routes と結合します
+  title:
+    ja: 路線 ID
+    en: Route ID
+  description:
+    ja: gtfs.routes と結合します
+    en: Joins with gtfs.routes
 - name: pickup_stop_id
-  title: 乗った標柱 ID
-  description: gtfs.stops と結合します
+  title:
+    ja: 乗った標柱 ID
+    en: Boarding stop pole ID
+  description:
+    ja: gtfs.stops と結合します
+    en: Joins with gtfs.stops
 - name: drop_off_stop_id
-  title: 降りた標柱 ID
-  description: gtfs.stops と結合します
+  title:
+    ja: 降りた標柱 ID
+    en: Alighting stop pole ID
+  description:
+    ja: gtfs.stops と結合します
+    en: Joins with gtfs.stops
 - name: pickup_date
-  title: 乗った日
+  title:
+    ja: 乗った日
+    en: Date of boarding
 - name: pickup_time
-  title: 乗った時刻
+  title:
+    ja: 乗った時刻
+    en: Boarding time
   description: H:MM:SS
 - name: drop_off_time
-  title: 降りた時刻
+  title:
+    ja: 降りた時刻
+    en: Alighting time
   description: H:MM:SS
 - name: pickup_seconds
-  title: 乗った時刻（秒）
-  description: 運行日の 0 時からの秒
+  title:
+    ja: 乗った時刻（秒）
+    en: Boarding time (seconds)
+  description:
+    ja: 運行日の 0 時からの秒
+    en: Seconds from 00:00 of the service day
 - name: drop_off_seconds
-  title: 降りた時刻（秒）
-  description: 運行日の 0 時からの秒
+  title:
+    ja: 降りた時刻（秒）
+    en: Alighting time (seconds)
+  description:
+    ja: 運行日の 0 時からの秒
+    en: Seconds from 00:00 of the service day
 - name: source_url
-  title: 出典の URL
-  description: フィードの ODPT のデータカタログのページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: 取得した需要情報の zip の SHA-256。demand.files の sha256 に当たります
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した需要情報の zip の SHA-256。demand.files の sha256 に当たります
+    en: SHA-256 of the obtained demand information zip. Corresponds to sha256 in demand.files

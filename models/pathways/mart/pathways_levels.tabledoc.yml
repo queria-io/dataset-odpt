@@ -13,21 +13,45 @@ primary_key:
 - level_id
 columns:
 - name: organization_id
-  title: 組織 ID
+  title:
+    ja: 組織 ID
+    en: Organization ID
 - name: feed_id
-  title: フィード ID
-  description: organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: organization_id と組で feeds と結合します
+    en: Joins with feeds together with organization_id
 - name: level_id
-  title: 階層 ID
-  description: 同じフィードの stops.level_id と結合します
+  title:
+    ja: 階層 ID
+    en: Level ID
+  description:
+    ja: 同じフィードの stops.level_id と結合します
+    en: Joins to stops.level_id in the same feed
 - name: level_index
-  title: 階層の相対位置
-  description: 地上階は 0、地下は負、地上より上は正。中間階には小数を使えます
+  title:
+    ja: 階層の相対位置
+    en: Relative position of level
+  description:
+    ja: 地上階は 0、地下は負、地上より上は正。中間階には小数を使えます
+    en: Ground floor is 0, basements are negative, above ground is positive. Decimals can be used for mezzanine floors
 - name: level_name
-  title: 階層の案内名
+  title:
+    ja: 階層の案内名
+    en: Signage name of level
 - name: source_url
-  title: 出典の URL
-  description: フィードの ODPT カタログページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT カタログページ
+    en: ODPT catalog page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: ZIP の SHA-256。feeds の sha256 に対応します
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: ZIP の SHA-256。feeds の sha256 に対応します
+    en: SHA-256 of the ZIP. Corresponds to sha256 of feeds
