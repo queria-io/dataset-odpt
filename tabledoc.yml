@@ -17,32 +17,56 @@ description:
 
     Source: Data of each operator and local government provided by the Public Transportation Open Data Center (the provider is in feeds, demand.files and gbfs.systems). Processed by Queria.
 topics:
-  - GTFS
-  - GTFS-JP
-  - GTFS-Pathways
-  - GTFS-Flex
-  - デマンド交通
-  - 駅構内
-  - 時刻表
-  - 公共交通
-  - バス
-  - コミュニティバス
-  - 鉄道
-  - 地下鉄
-  - 停留所
-  - 路線
-  - 運賃
-  - 交通
-  - GIS
-  - GTFS-Flex
-  - デマンド交通
-  - オンデマンド交通
-  - 乗合タクシー
-  - GBFS
-  - シェアサイクル
-  - バイクシェア
-  - 自転車
-  - 空き台数
+  ja:
+    - GTFS
+    - GTFS-JP
+    - GTFS-Pathways
+    - GTFS-Flex
+    - デマンド交通
+    - 駅構内
+    - 時刻表
+    - 公共交通
+    - バス
+    - コミュニティバス
+    - 鉄道
+    - 地下鉄
+    - 停留所
+    - 路線
+    - 運賃
+    - 交通
+    - GIS
+    - GTFS-Flex
+    - デマンド交通
+    - オンデマンド交通
+    - 乗合タクシー
+    - GBFS
+    - シェアサイクル
+    - バイクシェア
+    - 自転車
+    - 空き台数
+  en:
+    - GTFS
+    - GTFS-JP
+    - GTFS-Pathways
+    - GTFS-Flex
+    - on-demand transport
+    - station interiors
+    - timetables
+    - public transit
+    - buses
+    - community buses
+    - railways
+    - subways
+    - stops
+    - routes
+    - fares
+    - transport
+    - GIS
+    - shared taxis
+    - GBFS
+    - bike sharing
+    - bicycles
+    - bike availability
 language: ja
 licenses:
   - CC-BY-4.0
