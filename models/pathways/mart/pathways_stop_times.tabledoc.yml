@@ -93,9 +93,6 @@ columns:
   title:
     ja: 経路上の距離
     en: Distance along the route
-  description:
-    ja: shapes と同じ単位
-    en: Same unit as shapes
 - name: timepoint
   title:
     ja: 時刻の精度
@@ -150,16 +147,10 @@ columns:
   title:
     ja: 乗車の予約の決まり ID
     en: Boarding booking rule ID
-  description:
-    ja: booking_rules と結合します
-    en: Joins with booking_rules
 - name: drop_off_booking_rule_id
   title:
     ja: 降車の予約の決まり ID
     en: Alighting booking rule ID
-  description:
-    ja: booking_rules と結合します
-    en: Joins with booking_rules
 - name: mean_duration_factor
   title:
     ja: 所要時間の係数（平均）

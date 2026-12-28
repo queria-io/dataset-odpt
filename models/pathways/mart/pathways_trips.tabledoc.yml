@@ -71,9 +71,6 @@ columns:
   title:
     ja: 経路の形の ID
     en: Route shape ID
-  description:
-    ja: shapes と結合します
-    en: Joins with shapes
 - name: wheelchair_accessible
   title:
     ja: 車いす
