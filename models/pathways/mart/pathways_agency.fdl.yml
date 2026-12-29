@@ -1,0 +1,78 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: pathways.agency
+title:
+  ja: 事業者
+  en: Agencies
+description:
+  ja: 都営の構内経路付き ZIP の事業者です。
+  en: Agencies in the Toei feed with station pathways.
+sources:
+- odpt
+primary_key:
+- organization_id
+- feed_id
+- agency_id
+columns:
+- name: organization_id
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
+- name: feed_id
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+    en: Feed ID (dataset name in the ODPT data catalog). Joins with feeds in combination with organization_id
+- name: agency_id
+  title:
+    ja: 事業者 ID
+    en: Operator ID
+  description:
+    ja: フィードの中の ID。法人番号が入っていることが多い
+    en: ID within the feed. Often contains the corporate number
+- name: agency_name
+  title:
+    ja: 事業者名
+    en: Operator name
+- name: agency_url
+  title:
+    ja: 事業者の URL
+    en: Operator URL
+- name: agency_timezone
+  title:
+    ja: タイムゾーン
+    en: Time zone
+- name: agency_lang
+  title:
+    ja: 言語
+    en: Language
+- name: agency_phone
+  title:
+    ja: 電話番号
+    en: Phone number
+- name: agency_fare_url
+  title:
+    ja: 運賃の案内の URL
+    en: URL of fare information
+- name: agency_email
+  title:
+    ja: メールアドレス
+    en: Email address
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the feed
+- name: source_sha256
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した zip の SHA-256。feeds の sha256 に当たります
+    en: SHA-256 of the obtained zip. Corresponds to sha256 in feeds

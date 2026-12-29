@@ -1,0 +1,104 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: pathways.calendar
+title:
+  ja: 運行日（曜日）
+  en: Service days
+description:
+  ja: 都営の構内経路付き ZIP の運行曜日と期間です。
+  en: Operating days and periods in the Toei feed with station pathways.
+sources:
+- odpt
+primary_key:
+- organization_id
+- feed_id
+- service_id
+columns:
+- name: organization_id
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
+- name: feed_id
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+    en: Feed ID (dataset name in the ODPT data catalog). Joins with feeds in combination with organization_id
+- name: service_id
+  title:
+    ja: 運行区分 ID
+    en: Service category ID
+- name: monday
+  title:
+    ja: 月曜日
+    en: Monday
+  description:
+    ja: この曜日に運行するなら true
+    en: true if operated on this day of the week
+- name: tuesday
+  title:
+    ja: 火曜日
+    en: Tuesday
+  description:
+    ja: この曜日に運行するなら true
+    en: true if operated on this day of the week
+- name: wednesday
+  title:
+    ja: 水曜日
+    en: Wednesday
+  description:
+    ja: この曜日に運行するなら true
+    en: true if operated on this day of the week
+- name: thursday
+  title:
+    ja: 木曜日
+    en: Thursday
+  description:
+    ja: この曜日に運行するなら true
+    en: true if operated on this day of the week
+- name: friday
+  title:
+    ja: 金曜日
+    en: Friday
+  description:
+    ja: この曜日に運行するなら true
+    en: true if operated on this day of the week
+- name: saturday
+  title:
+    ja: 土曜日
+    en: Saturday
+  description:
+    ja: この曜日に運行するなら true
+    en: true if operated on this day of the week
+- name: sunday
+  title:
+    ja: 日曜日
+    en: Sunday
+  description:
+    ja: この曜日に運行するなら true
+    en: true if operated on this day of the week
+- name: start_date
+  title:
+    ja: 開始日
+    en: Start date
+- name: end_date
+  title:
+    ja: 終了日
+    en: End date
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the feed
+- name: source_sha256
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した zip の SHA-256。feeds の sha256 に当たります
+    en: SHA-256 of the obtained zip. Corresponds to sha256 in feeds

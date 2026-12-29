@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: gtfs
+title:
+  ja: 時刻表（GTFS-JP・GTFS-Flex）
+  en: Timetables (GTFS-JP and GTFS-Flex)
