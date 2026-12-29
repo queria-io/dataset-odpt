@@ -1,0 +1,140 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: gtfs.booking_rules
+title:
+  ja: 予約の決まり
+  en: Booking rules
+description:
+  ja: |-
+    デマンド交通（GTFS-Flex）の予約の決まりです。1 行が 1 フィードの 1 つの決まりで、stop_times の pickup_booking_rule_id・drop_off_booking_rule_id から引きます。
+
+    - booking_type が 0 なら予約なしでその場で乗れます。1 なら当日の事前予約、2 なら前日までの予約です
+    - 予約の期限は prior_notice_duration_min（分）か、prior_notice_last_day（日前）と prior_notice_last_time（時刻）で表します
+    - GTFS-JP の通常の時刻表のフィードには入っていません
+  en: |-
+    Booking rules of demand-responsive transport (GTFS-Flex). Each row is one rule in one feed, referenced from pickup_booking_rule_id and drop_off_booking_rule_id in stop_times.
+
+    - booking_type 0 means real-time booking with no reservation, 1 means same-day advance booking, and 2 means booking up to the previous day.
+    - The booking deadline is given either by prior_notice_duration_min (minutes) or by prior_notice_last_day (days before) and prior_notice_last_time (time of day).
+    - Regular GTFS-JP timetable feeds have no rows here.
+primary_key:
+- organization_id
+- feed_id
+- booking_rule_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
+- name: feed_id
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+    en: Feed ID (dataset name in the ODPT data catalog). Joins with feeds in combination with organization_id
+- name: booking_rule_id
+  title:
+    ja: 予約の決まり ID
+    en: Booking rule ID
+- name: booking_type
+  title:
+    ja: 予約の種類
+    en: Booking type
+  description:
+    ja: 0 予約なし、1 当日の事前予約、2 前日までの予約
+    en: 0 no reservation, 1 same-day advance reservation, 2 reservation by the previous day
+  dimension: categorical
+- name: prior_notice_duration_min
+  title:
+    ja: 予約の期限（分前）
+    en: Booking deadline (minutes before)
+  description:
+    ja: 乗る何分前までに予約するか
+    en: How many minutes before boarding reservations must be made
+- name: prior_notice_duration_max
+  title:
+    ja: 予約の最長（分前）
+    en: Maximum booking advance (minutes before)
+  description:
+    ja: 乗る何分前から予約を受けるか
+    en: How many minutes before boarding reservations start to be accepted
+- name: prior_notice_last_day
+  title:
+    ja: 予約の期限（日前）
+    en: Booking deadline (days before)
+  description:
+    ja: 乗る何日前までに予約するか
+    en: How many days before boarding reservations must be made
+- name: prior_notice_last_time
+  title:
+    ja: 予約の期限（時刻）
+    en: Booking deadline (time)
+  description:
+    ja: prior_notice_last_day の日の何時までか。H:MM:SS
+    en: Until what time on the day of prior_notice_last_day. H:MM:SS
+- name: prior_notice_start_day
+  title:
+    ja: 予約の開始（日前）
+    en: Booking opening (days before)
+  description:
+    ja: 乗る何日前から予約を受けるか
+    en: How many days before boarding reservations start to be accepted
+- name: prior_notice_start_time
+  title:
+    ja: 予約の開始（時刻）
+    en: Booking opening (time)
+  description:
+    ja: prior_notice_start_day の日の何時からか。H:MM:SS
+    en: From what time on the day of prior_notice_start_day. H:MM:SS
+- name: prior_notice_service_id
+  title:
+    ja: 予約の期限の運行区分 ID
+    en: Service day ID for booking deadline
+  description:
+    ja: calendar の service_id。この運行区分の日数で期限を数える
+    en: service_id of calendar. The deadline is counted in days of this service pattern
+- name: message
+  title:
+    ja: 予約の案内
+    en: Booking guidance
+- name: pickup_message
+  title:
+    ja: 乗車の予約の案内
+    en: Boarding booking guidance
+- name: drop_off_message
+  title:
+    ja: 降車の予約の案内
+    en: Alighting booking information
+- name: phone_number
+  title:
+    ja: 予約の電話番号
+    en: Booking phone number
+- name: info_url
+  title:
+    ja: 予約の案内の URL
+    en: Booking guidance URL
+- name: booking_url
+  title:
+    ja: 予約の URL
+    en: Booking URL
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the feed
+- name: source_sha256
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した zip の SHA-256。feeds の sha256 に当たります
+    en: SHA-256 of the obtained zip. Corresponds to sha256 in feeds

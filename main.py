@@ -4,7 +4,7 @@
 2. gbfs: シェアサイクル（GBFS）のポートと空き台数を取得する
 3. dbt: dbt ビルド
 
-SYNC_MODE=snapshot のときは、gbfs だけを取り直して gbfs のモデルだけを作る。時刻表の表はそのまま前の版を持ち越し、
+SYNC_MODE=snapshot のときは、gbfs だけを取り直して gbfs のモデルだけを作る。時刻表の表はそのまま前のバージョンを持ち越し、
 空き台数の履歴だけを短い間隔で積む（.github/workflows/snapshot.yml）。
 """
 
@@ -44,10 +44,6 @@ def main():
         fetch()
     logger.info("dbt build")
     dbt_build(["gbfs"] if snapshot else [])
-    if snapshot:
-        # 選んだモデルだけを作ると、説明を付ける tabledoc が使う SQL が残らないので、ほかのモデルも compile する
-        if not dbtRunner().invoke(["compile", "--quiet"]).success:
-            raise SystemExit("dbt compile failed")
 
 
 if __name__ == "__main__":

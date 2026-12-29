@@ -1,0 +1,93 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: gtfs.fare_attributes
+title:
+  ja: 運賃
+  en: Fares
+description:
+  ja: |-
+    運賃の額です。1 行が 1 フィードの 1 運賃です。
+
+    - どの区間に適用されるかは fare_rules で決まります
+  en: |-
+    Fare amounts. Each row is one fare in one feed.
+
+    - fare_rules determines which sections a fare applies to.
+primary_key:
+- organization_id
+- feed_id
+- fare_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
+- name: feed_id
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+    en: Feed ID (dataset name in the ODPT data catalog). Joins with feeds in combination with organization_id
+- name: fare_id
+  title:
+    ja: 運賃 ID
+    en: Fare ID
+- name: agency_id
+  title:
+    ja: 事業者 ID
+    en: Operator ID
+- name: price
+  title:
+    ja: 金額
+    en: Amount
+- name: currency_type
+  title:
+    ja: 通貨
+    en: Currency
+  description:
+    ja: JPY など
+    en: JPY, etc.
+  dimension: categorical
+- name: payment_method
+  title:
+    ja: 支払いの時点
+    en: Time of payment
+  description:
+    ja: 0 乗車後、1 乗車前
+    en: 0 after boarding, 1 before boarding
+  dimension: categorical
+- name: transfers
+  title:
+    ja: 乗り継ぎ回数
+    en: Number of transfers
+  description:
+    ja: NULL は無制限
+    en: NULL means unlimited
+- name: transfer_duration
+  title:
+    ja: 乗り継ぎの有効時間
+    en: Transfer validity time
+  description:
+    ja: 秒
+    en: Seconds
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the feed
+- name: source_sha256
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した zip の SHA-256。feeds の sha256 に当たります
+    en: SHA-256 of the obtained zip. Corresponds to sha256 in feeds

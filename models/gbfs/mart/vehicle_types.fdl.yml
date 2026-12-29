@@ -1,0 +1,68 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: gbfs.vehicle_types
+title:
+  ja: シェアサイクルの車両の種類
+  en: Bike-sharing vehicle types
+description:
+  ja: |-
+    シェアサイクルの車両の種類です。1 行が 1 システムの 1 種類です。ハローサイクリングだけが公開していて、ドコモ・バイクシェアの行はありません。
+  en: |-
+    Vehicle types of bike-sharing systems. Each row is one type of one system. Only HELLO CYCLING publishes them; DOCOMO BIKESHARE has no rows.
+primary_key:
+- system_id
+- vehicle_type_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: system_id
+  title:
+    ja: システム ID
+    en: System ID
+  description:
+    ja: systems と結合します
+    en: Joins with systems
+- name: vehicle_type_id
+  title:
+    ja: 車両の種類 ID
+    en: Vehicle type ID
+- name: name
+  title:
+    ja: 名前
+    en: Name
+- name: form_factor
+  title:
+    ja: 形
+    en: Shape
+  description:
+    ja: bicycle など
+    en: bicycle, etc.
+  dimension: categorical
+- name: propulsion_type
+  title:
+    ja: 動力
+    en: Motive power
+  description:
+    ja: electric_assist など
+    en: electric_assist, etc.
+  dimension: categorical
+- name: wheel_count
+  title:
+    ja: 車輪の数
+    en: Number of wheels
+- name: max_range_meters
+  title:
+    ja: 満充電で走れる距離（m）
+    en: Range on a full charge (m)
+- name: max_permitted_speed
+  title:
+    ja: 最高速度（km/h）
+    en: Maximum speed (km/h)
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: システムの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the system

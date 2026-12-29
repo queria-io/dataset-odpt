@@ -1,0 +1,105 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: gtfs.routes
+title:
+  ja: 路線
+  en: Routes
+description:
+  ja: |-
+    路線（系統）です。1 行が 1 フィードの 1 路線です。
+  en: |-
+    Routes (lines or services). Each row is one route in one feed.
+primary_key:
+- organization_id
+- feed_id
+- route_id
+sources:
+- odpt
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを提供した組織の ID（ODPT のデータカタログの組織）
+    en: ID of the organization that provided the data (organization in the ODPT data catalog)
+- name: feed_id
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: フィードの ID（ODPT のデータカタログのデータセット名）。organization_id と組で feeds と結合します
+    en: Feed ID (dataset name in the ODPT data catalog). Joins with feeds in combination with organization_id
+- name: route_id
+  title:
+    ja: 路線 ID
+    en: Route ID
+  description:
+    ja: フィードの中の ID
+    en: ID within the feed
+- name: agency_id
+  title:
+    ja: 事業者 ID
+    en: Operator ID
+- name: route_short_name
+  title:
+    ja: 路線の略称
+    en: Route short name
+- name: route_long_name
+  title:
+    ja: 路線名
+    en: Route name
+- name: route_desc
+  title:
+    ja: 説明
+    en: Description
+- name: route_type
+  title:
+    ja: 種類
+    en: Kind
+  description:
+    ja: 3 バス、0 路面電車、2 鉄道、4 船など（GTFS の route_type）
+    en: 3 bus, 0 tram, 2 rail, 4 ferry, etc. (GTFS route_type)
+  dimension: categorical
+- name: route_url
+  title: URL
+- name: route_color
+  title:
+    ja: 線の色
+    en: Line color
+  description:
+    ja: 16 進の RGB
+    en: Hexadecimal RGB
+- name: route_text_color
+  title:
+    ja: 文字の色
+    en: Text color
+  description:
+    ja: 16 進の RGB
+    en: Hexadecimal RGB
+- name: route_sort_order
+  title:
+    ja: 並び順
+    en: Sort order
+- name: jp_parent_route_id
+  title:
+    ja: 親の路線 ID
+    en: Parent route ID
+  description:
+    ja: GTFS-JP の路線の親子
+    en: Parent-child routes of GTFS-JP
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの ODPT のデータカタログのページ
+    en: ODPT data catalog page of the feed
+- name: source_sha256
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した zip の SHA-256。feeds の sha256 に当たります
+    en: SHA-256 of the obtained zip. Corresponds to sha256 in feeds

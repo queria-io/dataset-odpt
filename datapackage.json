@@ -1,0 +1,112 @@
+{
+  "name": "odpt",
+  "title": {
+    "ja": "公共交通オープンデータセンター（時刻表・デマンド交通・シェアサイクル）",
+    "en": "Public Transportation Open Data Center (Timetables, Demand-Responsive Transport, Bike Sharing)"
+  },
+  "description": {
+    "ja": "公共交通オープンデータセンター（ODPT）が配るデータのうち、CC BY 4.0・CC0 1.0 などで提供される、時刻表・デマンド交通・シェアサイクルです。\n\nGTFS-JP と GTFS-Flex の時刻表（gtfs）、都営大江戸線 12 駅の構内経路（pathways）、デマンド交通の利用実績（demand）、シェアサイクルのポートと空き台数の履歴（gbfs）を収録しています。\n\n出典：公共交通オープンデータセンターで提供される各事業者・自治体のデータ（提供者はフィードごとに feeds・demand.files・gbfs.systems にあります）。Queria が加工したものです。",
+    "en": "Data distributed by the Public Transportation Open Data Center (ODPT) under CC BY 4.0, CC0 1.0 and similar licenses: timetables, demand-responsive transport, and bike sharing.\n\nIt holds GTFS-JP and GTFS-Flex timetables (gtfs), in-station routes for 12 Toei Oedo Line stations (pathways), usage records of demand-responsive transport (demand), and bike-sharing stations with the history of available bikes (gbfs).\n\nSource: Data of each operator and local government provided by the Public Transportation Open Data Center (the provider is in feeds, demand.files and gbfs.systems). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "GTFS",
+      "GTFS-JP",
+      "GTFS-Pathways",
+      "GTFS-Flex",
+      "デマンド交通",
+      "駅構内",
+      "時刻表",
+      "公共交通",
+      "バス",
+      "コミュニティバス",
+      "鉄道",
+      "地下鉄",
+      "停留所",
+      "路線",
+      "運賃",
+      "交通",
+      "GIS",
+      "GTFS-Flex",
+      "デマンド交通",
+      "オンデマンド交通",
+      "乗合タクシー",
+      "GBFS",
+      "シェアサイクル",
+      "バイクシェア",
+      "自転車",
+      "空き台数"
+    ],
+    "en": [
+      "GTFS",
+      "GTFS-JP",
+      "GTFS-Pathways",
+      "GTFS-Flex",
+      "on-demand transport",
+      "station interiors",
+      "timetables",
+      "public transit",
+      "buses",
+      "community buses",
+      "railways",
+      "subways",
+      "stops",
+      "routes",
+      "fares",
+      "transport",
+      "GIS",
+      "shared taxis",
+      "GBFS",
+      "bike sharing",
+      "bicycles",
+      "bike availability"
+    ]
+  },
+  "language": "ja",
+  "licenses": [
+    "CC-BY-4.0",
+    "CC0-1.0"
+  ],
+  "sources": [
+    {
+      "id": "odpt",
+      "title": "公共交通オープンデータセンター データカタログサイト",
+      "url": "https://ckan.odpt.org/"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "odpt_publishers",
+      "title": "公共交通オープンデータセンターでデータを提供する各事業者・自治体（feeds の credit_name）",
+      "url": "https://www.odpt.org/",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "spatial_coverage": [
+    "JP"
+  ],
+  "update_frequency": "daily",
+  "synonyms": [
+    "ODPT",
+    "GTFS",
+    "GTFS-JP",
+    "GTFS-Flex",
+    "GBFS",
+    "時刻表",
+    "都営地下鉄",
+    "都バス",
+    "公共交通",
+    "デマンド交通",
+    "オンデマンド交通",
+    "シェアサイクル"
+  ],
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "01a2b037-8fab-7365-86f5-ac6fb5b80107",
+  "repository": "https://github.com/queria-io/dataset-odpt",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}
